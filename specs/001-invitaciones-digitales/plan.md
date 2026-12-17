@@ -47,20 +47,29 @@ React 19.3.1
 | `typescript` | `^5` | 5.9.3 | dev |
 | `eslint` | `^10` | 10.17.0 | dev |
 | `eslint-config-next` | `16.5.2` | 16.5.2 | dev |
-| `@types/node` | `^20` | 20.19.43 | dev |
+| `@types/node` | `^24` | 24.19.5 | dev (alineado a Node 24 en la Fase 1; Vitest 5 exige ≥ 22) |
 | `@types/react` | `^19` | 19.3.4 | dev |
 | `@types/react-dom` | `^19` | 19.3.0 | dev |
 
-**Dependencias por agregar** (aún **no** están en `package.json`; su versión exacta se fija con
-lo que instale `npm install` en la fase de implementación y se registra entonces en
-`package.json`, sin rangos inventados aquí): `prisma` y `@prisma/client` (+ adaptador
-`@prisma/adapter-pg`, que funciona igual contra PostgreSQL local y Prisma Postgres; R18),
-`zod` (hoy solo existe 4.6.7 como dependencia transitiva de `eslint-config-next`; se agregará
-como dependencia directa), `date-fns` + `@date-fns/tz`, `@node-rs/argon2`, `cloudinary`,
-`exceljs`, `vitest`, `@playwright/test`.
+**Dependencias agregadas en la Fase 1 (2026-12-17)** — versiones que instaló `npm install`:
 
-> Nota: `@types/node` está en `^20` mientras Node instalado es 24.12.0. Se mantiene tal cual
-> (viene del scaffold); alinear a `^24` es opcional y se decidirá en tareas.
+| Paquete | Rango en `package.json` | Instalada | Tipo |
+|---|---|---|---|
+| `prisma`, `@prisma/client`, `@prisma/adapter-pg` | `^7.10.1` | 7.10.1 | prod |
+| `zod` | `^4.6.7` | 4.6.7 | prod |
+| `date-fns` / `@date-fns/tz` | `^4.4.0` / `^1.5.0` | 4.4.0 / 1.5.0 | prod |
+| `@node-rs/argon2` | `^2.2.2` | 2.2.2 | prod |
+| `cloudinary` | `^2.12.0` | 2.12.0 | prod |
+| `exceljs` | `^4.4.0` | 4.4.0 | prod |
+| `server-only` | `^0.0.1` | 0.0.1 | prod |
+| `vitest` | `^5.1.2` | 5.1.2 | dev |
+| `@playwright/test` | `^1.66.0` | 1.66.0 | dev |
+| `tsx` | `^4.23.16` | 4.23.16 | dev (ejecuta `prisma/seed.ts`) |
+
+> Prisma se fijó en **7.10.1** (última estable, igual que `@prisma/client`): la etiqueta
+> `latest` de `prisma` en npm apunta a una versión candidata 8.0.0-rc que no coincide con el
+> cliente. El cliente generado vive en `lib/generated/prisma` (ignorado por git).
+> `server-only` se agregó para que los módulos de servidor fallen si se importan en el cliente.
 
 **Storage**: PostgreSQL (datos) — en desarrollo, PostgreSQL local (`localhost`, archivo `.env`);
 en Vercel (Production y Preview), **Prisma Postgres**. El código no distingue entornos: solo lee
@@ -181,7 +190,11 @@ app/
     ├── evento.ics/route.ts                    # R11
     └── [token]/page.tsx                       # HU-30–32, HU-34
 components/
-├── ui/                                        # Boton, Campo, Formulario (Zod en cliente), ModalConfirmacion, TablaResponsiva
+├── ui/                                        # Boton, Campo (Campo/CampoArea/CampoSelect), Formulario (Zod en cliente),
+│                                              # ModalConfirmacion, TablaResponsiva, contexto-formulario
+├── BotonCerrarSesion.tsx                      # formulario de cierre de sesión (admin y panel)
+├── publico/FormularioLogin.tsx                # HU-02
+├── admin/FormulariosCliente.tsx               # HU-10 alta, edición, reseteo, activar/desactivar
 ├── subida/SubidaCloudinary.tsx                # subida firmada directa con progreso
 ├── admin/FormularioInvitacion.tsx             # HU-11
 ├── panel/ListaInvitados.tsx                   # HU-21, HU-23, HU-24
@@ -193,11 +206,15 @@ lib/
 ├── fechas.ts                                  # ÚNICO módulo de zona horaria (principio II)
 ├── dinero.ts  tokens.ts  resultado.ts  slug.ts  whatsapp.ts  calendario.ts
 ├── tipografias.ts  negocio.ts  cloudinary.ts  limite-envios.ts  db.ts
+├── etiquetas.ts                               # textos es-MX de los enums (tipo de evento…)
+├── cloudinary-url.ts                          # URLs f_auto,q_auto y loader de next/image (sin secretos)
+├── generated/prisma/                          # cliente generado por `prisma generate` (ignorado por git)
 ├── entorno.ts                                 # variables de entorno validadas con Zod (falla al arrancar si falta una)
-├── auth/       contrasenas.ts  sesion.ts  dal.ts
+├── auth/       contrasenas.ts  sesion.ts  dal.ts  cookie-sesion.ts (constantes compartidas con proxy.ts)
 ├── reglas/     activacion.ts  fechas-invitacion.ts  pases.ts  confirmacion.ts  comentario.ts  pagos.ts
+│               archivos.ts (límites y formatos por uso, compartidos navegador/servidor)
 ├── validacion/ comunes.ts  clientes.ts  invitacion.ts  invitados.ts  confirmacion.ts  ventas.ts  contacto.ts  resenas.ts
-├── consultas/  invitacion-publica.ts  resumen.ts  seguimiento.ts  reportes.ts
+├── consultas/  invitacion-publica.ts  resumen.ts  seguimiento.ts  reportes.ts  clientes.ts
 ├── excel/      importar.ts  exportar.ts
 └── acciones/   sesion.ts  clientes.ts  invitaciones.ts  invitados.ts  importacion.ts  confirmacion.ts
                 comentarios.ts  vistas.ts  archivos.ts  ventas.ts  ajustes.ts  contacto.ts
@@ -205,11 +222,14 @@ lib/
 prisma/
 ├── schema.prisma  migrations/  seed.ts
 prisma.config.ts
+vitest.config.mts                              # proyectos "unit" e "integracion" (TZ=Europe/Madrid)
+playwright.config.ts
 proxy.ts                                       # redirecciones optimistas /admin, /panel
 tests/
 ├── unit/        # fechas, fechas-invitacion, activacion, confirmacion, comentario, pases, pagos,
-│                # excel-importacion, dinero, tokens
-├── integracion/ # permisos (incluye "sin borrado de invitación/venta"), limite-pases
+│                # excel-importacion, dinero, tokens, contrasenas, validacion-comunes
+├── integracion/ # permisos (incluye "sin borrado de invitación/venta"), limite-pases, limite-envios;
+│                # preparar-base.ts aplica migraciones a DATABASE_URL_TEST antes de correr
 ├── fixtures/    # invitaciones-vencidas.ts (datos que la UI no permite crear)
 └── e2e/         # flujo-p1, seguridad, panel — proyectos 360/768/1280
 ```

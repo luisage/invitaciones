@@ -1,0 +1,407 @@
+// Esquema de datos (specs/001-invitaciones-digitales/data-model.md).
+// La URL de conexión vive en prisma.config.ts (DATABASE_URL), no aquí.
+// Todos los DateTime se guardan en UTC (principio II); los montos, en centavos (research R16).
+// Invitacion y Venta nunca se eliminan (RN-13): sus relaciones usan onDelete: Restrict.
+
+generator client {
+  provider = "prisma-client"
+  output   = "../lib/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// ─── Enums ───────────────────────────────────────────────────────────────────
+
+enum Rol {
+  ADMIN
+  CLIENTE
+}
+
+enum TipoEvento {
+  BODA
+  XV_ANOS
+  CUMPLEANOS
+  BAUTIZO
+  PRIMERA_COMUNION
+  BABY_SHOWER
+  OTRO
+}
+
+// Mismos valores que lib/tipografias.ts (el primero es el default).
+enum TipografiaTitulos {
+  PLAYFAIR_DISPLAY
+  GREAT_VIBES
+  DANCING_SCRIPT
+  CORMORANT_GARAMOND
+  LORA
+}
+
+enum TipoPortada {
+  IMAGEN
+  VIDEO
+  CARRUSEL
+}
+
+enum VisibilidadComentarios {
+  PUBLICOS
+  PRIVADOS
+}
+
+enum ModoActivacion {
+  AUTOMATICO
+  ACTIVA_MANUAL
+  INACTIVA_MANUAL
+}
+
+enum UsoArchivo {
+  PORTADA
+  CARRUSEL
+  GALERIA
+  MUSICA
+  TRABAJO
+  HERO_IMAGEN
+  HERO_VIDEO
+}
+
+enum TipoArchivo {
+  IMAGEN
+  VIDEO
+  AUDIO
+}
+
+enum EstadoComentario {
+  PENDIENTE
+  APROBADO
+  OCULTO
+}
+
+enum MetodoPago {
+  EFECTIVO
+  TRANSFERENCIA
+  OTRO
+}
+
+enum EstadoResena {
+  PENDIENTE
+  PUBLICADA
+  OCULTA
+}
+
+// ─── Usuarios y sesiones (T011) ──────────────────────────────────────────────
+
+model Usuario {
+  id             String   @id @default(cuid())
+  /// Minúsculas, sin espacios, 3–40 caracteres [a-z0-9._-].
+  usuario        String   @unique @db.VarChar(40)
+  /// argon2id. Nunca se devuelve al cliente.
+  hashContrasena String
+  rol            Rol
+  activo         Boolean  @default(true)
+  creadoEn       DateTime @default(now())
+  actualizadoEn  DateTime @updatedAt
+
+  sesiones Sesion[]
+  cliente  Cliente?
+}
+
+model Sesion {
+  id            String   @id @default(cuid())
+  usuarioId     String
+  /// SHA-256 del token de la cookie.
+  hashToken     String   @unique
+  /// 30 días, deslizante.
+  expiraEn      DateTime
+  creadoEn      DateTime @default(now())
+  actualizadoEn DateTime @updatedAt
+
+  usuario Usuario @relation(fields: [usuarioId], references: [id], onDelete: Cascade)
+
+  @@index([usuarioId])
+}
+
+model Cliente {
+  id             String   @id @default(cuid())
+  usuarioId      String   @unique
+  nombreCompleto String   @db.VarChar(120)
+  telefono       String   @db.VarChar(10)
+  correo         String?  @db.VarChar(254)
+  notas          String?  @db.VarChar(1000)
+  creadoEn       DateTime @default(now())
+  actualizadoEn  DateTime @updatedAt
+
+  usuario      Usuario      @relation(fields: [usuarioId], references: [id], onDelete: Restrict)
+  invitaciones Invitacion[]
+}
+
+// ─── Invitación (T012) ───────────────────────────────────────────────────────
+
+model Invitacion {
+  id                      String            @id @default(cuid())
+  clienteId               String
+  tipoEvento              TipoEvento
+  festejados              String            @db.VarChar(120)
+  frase                   String?           @db.VarChar(300)
+  /// Fecha y hora de la fiesta (UTC). Base de cuenta regresiva, calendario y desactivación.
+  fechaEvento             DateTime
+  /// Solo día: 00:00 h CDMX en UTC. Cierra a las 23:59:59 h CDMX de ese día.
+  fechaLimiteConfirmacion DateTime
+  slug                    String            @unique @db.VarChar(60)
+  colorPrincipal          String            @db.VarChar(7)
+  colorSecundario         String            @db.VarChar(7)
+  tipografiaTitulos       TipografiaTitulos @default(PLAYFAIR_DISPLAY)
+  tipoPortada             TipoPortada
+  musicaArchivoId         String?           @unique
+
+  secCuentaRegresiva Boolean @default(true)
+  secEvento          Boolean @default(true)
+  secCeremonia       Boolean @default(false)
+  secItinerario      Boolean @default(false)
+  secGaleria         Boolean @default(false)
+  secRegalos         Boolean @default(false)
+  secVestimenta      Boolean @default(false)
+  secConfirmacion    Boolean @default(true)
+  secComentarios     Boolean @default(true)
+
+  eventoLugar        String?   @db.VarChar(200)
+  eventoDireccion    String?   @db.VarChar(300)
+  eventoMapsUrl      String?   @db.VarChar(2000)
+  ceremoniaLugar     String?   @db.VarChar(200)
+  ceremoniaDireccion String?   @db.VarChar(300)
+  ceremoniaMapsUrl   String?   @db.VarChar(2000)
+  ceremoniaFechaHora DateTime?
+  codigoVestimenta   String?   @db.VarChar(300)
+  datosTransferencia String?   @db.VarChar(1000)
+
+  visibilidadComentarios    VisibilidadComentarios @default(PUBLICOS)
+  modoActivacion            ModoActivacion         @default(AUTOMATICO)
+  /// Derivado: 23:59:59 h CDMX del día fechaEvento + 10 días. Se recalcula al cambiar fechaEvento.
+  desactivacionAutomaticaEn DateTime
+
+  creadoEn      DateTime @default(now())
+  actualizadoEn DateTime @updatedAt
+
+  cliente    Cliente             @relation(fields: [clienteId], references: [id], onDelete: Restrict)
+  musica     Archivo?            @relation("MusicaInvitacion", fields: [musicaArchivoId], references: [id], onDelete: SetNull)
+  archivos   Archivo[]           @relation("ArchivosInvitacion")
+  itinerario MomentoItinerario[]
+  regalos    RegaloLink[]
+  invitados  Invitado[]
+  venta      Venta?
+  resena     Resena?
+
+  @@index([clienteId])
+}
+
+model MomentoItinerario {
+  id            String   @id @default(cuid())
+  invitacionId  String
+  nombre        String   @db.VarChar(80)
+  /// UTC; capturado en CDMX. ≤ desactivacionAutomaticaEn.
+  fechaHora     DateTime
+  /// Solo desempata momentos con la misma fechaHora.
+  ordenCaptura  Int
+  creadoEn      DateTime @default(now())
+  actualizadoEn DateTime @updatedAt
+
+  invitacion Invitacion @relation(fields: [invitacionId], references: [id], onDelete: Cascade)
+
+  @@index([invitacionId, fechaHora, ordenCaptura])
+}
+
+model RegaloLink {
+  id            String   @id @default(cuid())
+  invitacionId  String
+  tienda        String   @db.VarChar(60)
+  url           String   @db.VarChar(2000)
+  orden         Int
+  creadoEn      DateTime @default(now())
+  actualizadoEn DateTime @updatedAt
+
+  invitacion Invitacion @relation(fields: [invitacionId], references: [id], onDelete: Cascade)
+
+  @@index([invitacionId, orden])
+}
+
+// ─── Invitados, confirmaciones y vistas (T013) ───────────────────────────────
+
+model Invitado {
+  id                String    @id @default(cuid())
+  invitacionId      String
+  nombre            String    @db.VarChar(120)
+  /// Minúsculas, sin acentos ni espacios extra; para detectar duplicados. No único.
+  nombreNormalizado String    @db.VarChar(120)
+  /// ≥ 1; Σ pases de la invitación ≤ 300 (RN-12, validado en transacción).
+  pases             Int
+  telefono          String?   @db.VarChar(10)
+  /// Nunca se envía a la invitación pública.
+  notas             String?   @db.VarChar(500)
+  /// 16 caracteres base62 (RN-10).
+  token             String    @unique @db.VarChar(16)
+  enviado           Boolean   @default(false)
+  ultimoEnvioEn     DateTime?
+  numeroEnvios      Int       @default(0)
+  vistasTotales     Int       @default(0)
+  ultimaVistaEn     DateTime?
+  creadoEn          DateTime  @default(now())
+  actualizadoEn     DateTime  @updatedAt
+
+  invitacion   Invitacion    @relation(fields: [invitacionId], references: [id], onDelete: Cascade)
+  confirmacion Confirmacion?
+  vistas       Vista[]
+
+  @@index([invitacionId, nombreNormalizado])
+}
+
+model Confirmacion {
+  id                     String            @id @default(cuid())
+  /// Una sola confirmación por invitado (upsert).
+  invitadoId             String            @unique
+  asiste                 Boolean
+  /// Si asiste: 1 ≤ n ≤ Invitado.pases; si no: 0.
+  pasesConfirmados       Int
+  modificadoEn           DateTime
+  /// Único comentario del invitado (RN-14); nulo = sin comentario.
+  comentario             String?           @db.VarChar(300)
+  estadoComentario       EstadoComentario?
+  comentarioModificadoEn DateTime?
+  creadoEn               DateTime          @default(now())
+  actualizadoEn          DateTime          @updatedAt
+
+  invitado Invitado @relation(fields: [invitadoId], references: [id], onDelete: Cascade)
+}
+
+model Vista {
+  id            String   @id @default(cuid())
+  invitadoId    String
+  /// Id anónimo de la cookie `vid`.
+  visitanteId   String   @db.VarChar(64)
+  fecha         DateTime
+  creadoEn      DateTime @default(now())
+  actualizadoEn DateTime @updatedAt
+
+  invitado Invitado @relation(fields: [invitadoId], references: [id], onDelete: Cascade)
+
+  @@index([invitadoId, visitanteId, fecha])
+}
+
+// ─── Ventas, pagos y contenido público (T014) ────────────────────────────────
+
+model Venta {
+  id             String   @id @default(cuid())
+  invitacionId   String   @unique
+  precioCentavos Int
+  /// Solo día: 00:00 h CDMX en UTC. Base de reportes de ventas.
+  fechaVenta     DateTime
+  creadoEn       DateTime @default(now())
+  actualizadoEn  DateTime @updatedAt
+
+  invitacion Invitacion @relation(fields: [invitacionId], references: [id], onDelete: Restrict)
+  pagos      Pago[]
+
+  @@index([fechaVenta])
+}
+
+model Pago {
+  id            String     @id @default(cuid())
+  ventaId       String
+  /// Capturada en CDMX. Base de reportes de ingresos.
+  fecha         DateTime
+  montoCentavos Int
+  metodo        MetodoPago
+  nota          String?    @db.VarChar(300)
+  creadoEn      DateTime   @default(now())
+  actualizadoEn DateTime   @updatedAt
+
+  venta Venta @relation(fields: [ventaId], references: [id], onDelete: Restrict)
+
+  @@index([ventaId])
+  @@index([fecha])
+}
+
+model Resena {
+  id            String       @id @default(cuid())
+  invitacionId  String       @unique
+  calificacion  Int
+  texto         String       @db.VarChar(1000)
+  estado        EstadoResena @default(PENDIENTE)
+  creadoEn      DateTime     @default(now())
+  actualizadoEn DateTime     @updatedAt
+
+  invitacion Invitacion @relation(fields: [invitacionId], references: [id], onDelete: Restrict)
+}
+
+model Archivo {
+  id            String      @id @default(cuid())
+  /// Nulo para archivos de la página pública.
+  invitacionId  String?
+  uso           UsoArchivo
+  tipo          TipoArchivo
+  /// Único en Cloudinary.
+  publicId      String      @unique
+  urlSegura     String      @db.VarChar(2000)
+  formato       String      @db.VarChar(20)
+  bytes         Int
+  ancho         Int?
+  alto          Int?
+  orden         Int         @default(0)
+  creadoEn      DateTime    @default(now())
+  actualizadoEn DateTime    @updatedAt
+
+  invitacion          Invitacion?       @relation("ArchivosInvitacion", fields: [invitacionId], references: [id], onDelete: Restrict)
+  musicaDeInvitacion  Invitacion?       @relation("MusicaInvitacion")
+  heroImagenDeAjustes Ajustes?          @relation("HeroImagen")
+  heroVideoDeAjustes  Ajustes?          @relation("HeroVideo")
+  trabajo             TrabajoRealizado?
+
+  @@index([invitacionId, uso, orden])
+}
+
+/// Fila única (id = 1).
+model Ajustes {
+  id                 Int      @id @default(1)
+  precioBaseCentavos Int
+  heroImagenId       String?  @unique
+  heroVideoId        String?  @unique
+  creadoEn           DateTime @default(now())
+  actualizadoEn      DateTime @updatedAt
+
+  heroImagen Archivo? @relation("HeroImagen", fields: [heroImagenId], references: [id], onDelete: SetNull)
+  heroVideo  Archivo? @relation("HeroVideo", fields: [heroVideoId], references: [id], onDelete: SetNull)
+}
+
+model TrabajoRealizado {
+  id            String     @id @default(cuid())
+  imagenId      String     @unique
+  titulo        String     @db.VarChar(80)
+  tipoEvento    TipoEvento
+  url           String?    @db.VarChar(2000)
+  orden         Int
+  creadoEn      DateTime   @default(now())
+  actualizadoEn DateTime   @updatedAt
+
+  imagen Archivo @relation(fields: [imagenId], references: [id], onDelete: Restrict)
+}
+
+model MensajeContacto {
+  id            String     @id @default(cuid())
+  nombre        String     @db.VarChar(120)
+  telefono      String     @db.VarChar(10)
+  correo        String?    @db.VarChar(254)
+  tipoEvento    TipoEvento
+  mensaje       String     @db.VarChar(1000)
+  atendido      Boolean    @default(false)
+  creadoEn      DateTime   @default(now())
+  actualizadoEn DateTime   @updatedAt
+}
+
+model LimiteEnvio {
+  id            String   @id @default(cuid())
+  /// {formulario}:{hashIp}[:{token}]
+  clave         String   @unique
+  ventanaInicio DateTime
+  conteo        Int
+  creadoEn      DateTime @default(now())
+  actualizadoEn DateTime @updatedAt
+}

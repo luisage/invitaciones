@@ -1,5 +1,8 @@
 @import "tailwindcss";
 
+/* Estilos base mobile-first (principio IV): se diseña para 360 px y se amplía con los
+   breakpoints de Tailwind md (768 px) y xl (1280 px). */
+
 :root {
   --background: #ffffff;
   --foreground: #171717;
@@ -9,18 +12,31 @@
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
+  /* Ninguna pantalla debe tener desborde horizontal (las tablas usan su propio scroll). */
+  overflow-x: hidden;
+}
+
+img,
+video {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Áreas táctiles cómodas en celular. */
+button,
+a,
+input,
+select,
+textarea {
+  touch-action: manipulation;
 }
