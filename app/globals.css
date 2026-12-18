@@ -1,7 +1,9 @@
 @import "tailwindcss";
 
 /* Estilos base mobile-first (principio IV): se diseña para 360 px y se amplía con los
-   breakpoints de Tailwind md (768 px) y xl (1280 px). */
+   breakpoints de Tailwind md (768 px) y xl (1280 px).
+   Todo va dentro de capas (@layer) para que las utilidades de Tailwind (h-full, w-full…)
+   siempre puedan sobrescribirlo; el CSS sin capa ganaría a cualquier utilidad. */
 
 :root {
   --background: #ffffff;
@@ -14,29 +16,85 @@
   --font-sans: var(--font-geist-sans);
 }
 
-html {
-  -webkit-text-size-adjust: 100%;
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-geist-sans), system-ui, sans-serif;
+    /* Ninguna pantalla debe tener desborde horizontal (las tablas usan su propio scroll). */
+    overflow-x: hidden;
+  }
+
+  img,
+  video {
+    max-width: 100%;
+    height: auto;
+  }
+
+  /* Áreas táctiles cómodas en celular. */
+  button,
+  a,
+  input,
+  select,
+  textarea {
+    touch-action: manipulation;
+  }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: var(--font-geist-sans), system-ui, sans-serif;
-  /* Ninguna pantalla debe tener desborde horizontal (las tablas usan su propio scroll). */
-  overflow-x: hidden;
-}
+@layer components {
+  /* Invitación: los títulos usan la tipografía elegida (lib/tipografias.ts). */
+  .titulo-invitacion {
+    font-family: var(--fuente-titulos), Georgia, serif;
+    font-weight: 400;
+  }
 
-img,
-video {
-  max-width: 100%;
-  height: auto;
-}
+  /* Sobre de bienvenida (components/invitacion/Sobre.tsx, HU-30): se abre a 1 s y desaparece a
+     los 1.9 s; en celular con red lenta la invitación no debe quedar tapada más de lo necesario
+     (SC-003). */
+  .sobre {
+    animation: sobre-salida 0.4s ease-in 1.5s forwards;
+  }
+  .sobre-solapa {
+    transform-origin: top;
+    backface-visibility: visible;
+    animation: sobre-solapa 0.5s ease-in-out 1s forwards;
+  }
+  .sobre-carta {
+    animation: sobre-carta 0.4s ease-out 1.2s forwards;
+  }
+  @keyframes sobre-salida {
+    to {
+      opacity: 0;
+      visibility: hidden;
+    }
+  }
+  @keyframes sobre-solapa {
+    to {
+      transform: rotateX(180deg);
+      z-index: 0;
+    }
+  }
+  @keyframes sobre-carta {
+    to {
+      transform: translateY(-45%);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .sobre {
+      animation: sobre-salida 0s linear 1s forwards;
+    }
+    .sobre-solapa,
+    .sobre-carta {
+      animation: none;
+    }
+  }
 
-/* Áreas táctiles cómodas en celular. */
-button,
-a,
-input,
-select,
-textarea {
-  touch-action: manipulation;
+  /* "domingo 14 de marzo…" → "Domingo 14 de marzo…" al inicio de una línea. */
+  .capitalize-first::first-letter {
+    text-transform: uppercase;
+  }
 }

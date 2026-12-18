@@ -22,6 +22,8 @@ type Props<T> = {
   children: ReactNode;
   /** Se llama cuando el servidor responde ok. */
   alTerminar?: (datos: T) => void;
+  /** Se llama cuando el servidor responde con error (p. ej. para pedir una confirmación). */
+  alFallar?: (resultado: Extract<Resultado<T>, { ok: false }>) => void;
   /** Mensaje visible tras un envío exitoso. */
   mensajeExito?: string;
   className?: string;
@@ -38,18 +40,26 @@ export function formDataAObjeto(datos: FormData): Record<string, unknown> {
   return objeto;
 }
 
-export function Formulario<T>({ esquema, accion, children, alTerminar, mensajeExito, className = "" }: Props<T>) {
+export function Formulario<T>({
+  esquema,
+  accion,
+  children,
+  alTerminar,
+  alFallar,
+  mensajeExito,
+  className = "",
+}: Props<T>) {
   const [estado, despachar, pendiente] = useActionState(accion, null);
   const [erroresCliente, setErroresCliente] = useState<ErroresPorCampo>({});
   const [mostrarServidor, setMostrarServidor] = useState(true);
   const notificado = useRef<Resultado<T> | null>(null);
 
   useEffect(() => {
-    if (estado?.ok && notificado.current !== estado) {
-      notificado.current = estado;
-      alTerminar?.(estado.datos);
-    }
-  }, [estado, alTerminar]);
+    if (!estado || notificado.current === estado) return;
+    notificado.current = estado;
+    if (estado.ok) alTerminar?.(estado.datos);
+    else alFallar?.(estado);
+  }, [estado, alTerminar, alFallar]);
 
   function alEnviar(evento: FormEvent<HTMLFormElement>) {
     evento.preventDefault();

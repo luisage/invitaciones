@@ -60,7 +60,12 @@ export const OPCIONES_TIPOGRAFIA = Object.entries(TIPOGRAFIAS).map(([valor, { no
   nombre,
 }));
 
-/** Clase CSS que aplica la tipografía elegida a los títulos de una invitación. */
-export function claseTipografia(tipografia: TipografiaTitulos): string {
-  return TIPOGRAFIAS[tipografia].fuente.className;
+/**
+ * Clase que declara la variable CSS de la fuente elegida y estilo que la asigna a
+ * `--fuente-titulos`. Solo los elementos con la clase `titulo-invitacion` la usan; el texto
+ * normal conserva la fuente base.
+ */
+export function tipografiaDeTitulos(tipografia: TipografiaTitulos): { className: string; familia: string } {
+  const { fuente } = TIPOGRAFIAS[tipografia];
+  return { className: fuente.variable, familia: fuente.style.fontFamily };
 }

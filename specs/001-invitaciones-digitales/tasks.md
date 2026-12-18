@@ -147,19 +147,19 @@ Un solo proyecto Next.js en la raíz (ver plan.md → *Project Structure*): `app
 
 **Independent Test**: quickstart.md §1 pasos 3–5 (sin pagos) y §8 vista previa (404 sin sesión u otro cliente).
 
-- [ ] T047 [P] [US2] Escribir pruebas de `validarFechasInvitacion(nuevo, guardado, hoy)` y `ordenarItinerario` en `tests/unit/fechas-invitacion.test.ts`: límite < día del evento (24/dic → máx. 23/dic), límite ≥ hoy y evento ≥ mañana solo al crear o si cambian esas fechas (editar la frase el 22/dic con límite 20/dic se acepta), ceremonia/itinerario ≤ desactivación (3/ene/2027 23:59), orden por `fechaHora` y empate por `ordenCaptura`
-- [ ] T048 [US2] Implementar la regla pura (research R24) en `lib/reglas/fechas-invitacion.ts` hasta que pase T047 — campos: `data-model.md` → `Invitacion.fechaEvento`, `Invitacion.fechaLimiteConfirmacion`, `Invitacion.ceremoniaFechaHora`, `MomentoItinerario.fechaHora`, `MomentoItinerario.ordenCaptura`
-- [ ] T049 [US2] Crear el esquema Zod de `guardarInvitacion` (obligatorios de HU-11 y de cada sección activa; formatos día y fecha-hora) en `lib/validacion/invitacion.ts` — campos: `data-model.md` → `Invitacion.festejados`, `Invitacion.frase`, `Invitacion.slug`, `Invitacion.colorPrincipal`, `Invitacion.colorSecundario`, `Invitacion.tipoEvento`, `Invitacion.tipoPortada`, `Invitacion.eventoLugar`, `Invitacion.eventoDireccion`, `Invitacion.eventoMapsUrl`, `Invitacion.ceremoniaLugar`, `Invitacion.ceremoniaDireccion`, `Invitacion.ceremoniaMapsUrl`, `Invitacion.codigoVestimenta`, `Invitacion.datosTransferencia`, `Invitacion.visibilidadComentarios`, `MomentoItinerario.nombre`, `RegaloLink.tienda`, `RegaloLink.url`, `Venta.fechaVenta`
-- [ ] T050 [P] [US2] Implementar la sugerencia de slug único a partir de festejados en `lib/slug.ts`
-- [ ] T051 [US2] Implementar `guardarInvitacion` (aplica `validarFechasInvitacion` contra lo guardado, recalcula `desactivacionAutomaticaEn`, guarda `ordenCaptura`, al crear genera `Venta` con `Ajustes.precioBaseCentavos` y `fechaVenta`, al editar actualiza `Venta.fechaVenta`; nunca toca `Confirmacion.estadoComentario` al cambiar visibilidad) y `sugerirSlug` en `lib/acciones/invitaciones.ts`
-- [ ] T052 [US2] Crear el formulario de invitación (datos generales con fecha de venta prellenada con hoy, diseño con subidas de portada/carrusel/música vía `SubidaCloudinary` —reemplazar portada, música o una imagen del carrusel envía `reemplazaArchivoId` para que T035 borre el anterior en Cloudinary—, secciones con interruptores, fiesta sin hora propia, ceremonia con fecha y hora, editor de itinerario con fecha y hora, regalos, visibilidad de comentarios, botón de vista previa, sin botón de eliminar) usando `Formulario` con el esquema de `lib/validacion/invitacion.ts` (validación en cliente y servidor) en `components/admin/FormularioInvitacion.tsx`
-- [ ] T053 [US2] Crear las páginas de alta y edición en `app/admin/invitaciones/nueva/page.tsx` y `app/admin/invitaciones/[id]/page.tsx`, y una lista básica en `app/admin/invitaciones/page.tsx`
-- [ ] T054 [P] [US2] Crear la consulta de datos públicos de la invitación sin teléfonos, notas ni datos de otros invitados (principio VIII) en `lib/consultas/invitacion-publica.ts`
-- [ ] T055 [P] [US2] Crear las secciones de la invitación en `components/invitacion/`: `Portada` (imagen/video con póster/carrusel), `CuentaRegresiva` (contra `fechaEvento`; "¡Hoy es el gran día!" / "¡Gracias por acompañarnos!"), `FechaEvento` con "Agregar a mi calendario", `Ceremonia` y `Fiesta` con mapa embebido diferido y "Cómo llegar", `Itinerario` ordenado con fecha y hora, `Vestimenta`, `Galeria`, `Regalos`; solo se renderizan las secciones activas sin huecos (HU-31)
-- [ ] T056 [P] [US2] Implementar el link de Google Calendar (`ctz=America/Mexico_City`) y el generador `.ics` con `DTSTART` = `fechaEvento` en UTC (research R11) en `lib/calendario.ts`
-- [ ] T057 [US2] Crear el Route Handler público del archivo `.ics` (solo si la invitación está activa) en `app/i/[slug]/evento.ics/route.ts`
-- [ ] T058 [P] [US2] Crear el pie de la invitación con enlace a `/aviso-de-privacidad` (FR-049, principio VIII) en `components/invitacion/PieInvitacion.tsx`
-- [ ] T059 [US2] Crear la vista previa ("Familia Ejemplo, tienen 2 pases reservados", confirmación y comentarios deshabilitados con "Vista previa"; 404 sin sesión, con otro cliente o slug inexistente; `Cache-Control: private, no-store` y `noindex`; sin registro de vistas; termina con `PieInvitacion`) en `app/i/[slug]/page.tsx` (contracts/rutas.md)
+- [X] T047 [P] [US2] Escribir pruebas de `validarFechasInvitacion(nuevo, guardado, hoy)` y `ordenarItinerario` en `tests/unit/fechas-invitacion.test.ts`: límite < día del evento (24/dic → máx. 23/dic), límite ≥ hoy y evento ≥ mañana solo al crear o si cambian esas fechas (editar la frase el 22/dic con límite 20/dic se acepta), ceremonia/itinerario ≤ desactivación (3/ene/2027 23:59), orden por `fechaHora` y empate por `ordenCaptura`
+- [X] T048 [US2] Implementar la regla pura (research R24) en `lib/reglas/fechas-invitacion.ts` hasta que pase T047 — campos: `data-model.md` → `Invitacion.fechaEvento`, `Invitacion.fechaLimiteConfirmacion`, `Invitacion.ceremoniaFechaHora`, `MomentoItinerario.fechaHora`, `MomentoItinerario.ordenCaptura`
+- [X] T049 [US2] Crear el esquema Zod de `guardarInvitacion` (obligatorios de HU-11 y de cada sección activa; formatos día y fecha-hora) en `lib/validacion/invitacion.ts` — campos: `data-model.md` → `Invitacion.festejados`, `Invitacion.frase`, `Invitacion.slug`, `Invitacion.colorPrincipal`, `Invitacion.colorSecundario`, `Invitacion.tipoEvento`, `Invitacion.tipoPortada`, `Invitacion.eventoLugar`, `Invitacion.eventoDireccion`, `Invitacion.eventoMapsUrl`, `Invitacion.ceremoniaLugar`, `Invitacion.ceremoniaDireccion`, `Invitacion.ceremoniaMapsUrl`, `Invitacion.codigoVestimenta`, `Invitacion.datosTransferencia`, `Invitacion.visibilidadComentarios`, `MomentoItinerario.nombre`, `RegaloLink.tienda`, `RegaloLink.url`, `Venta.fechaVenta`
+- [X] T050 [P] [US2] Implementar la sugerencia de slug único a partir de festejados en `lib/slug.ts`
+- [X] T051 [US2] Implementar `guardarInvitacion` (aplica `validarFechasInvitacion` contra lo guardado, recalcula `desactivacionAutomaticaEn`, guarda `ordenCaptura`, al crear genera `Venta` con `Ajustes.precioBaseCentavos` y `fechaVenta`, al editar actualiza `Venta.fechaVenta`; nunca toca `Confirmacion.estadoComentario` al cambiar visibilidad) y `sugerirSlug` en `lib/acciones/invitaciones.ts`
+- [X] T052 [US2] Crear el formulario de invitación (datos generales con fecha de venta prellenada con hoy, diseño con subidas de portada/carrusel/música vía `SubidaCloudinary` —reemplazar portada, música o una imagen del carrusel envía `reemplazaArchivoId` para que T035 borre el anterior en Cloudinary—, secciones con interruptores, fiesta sin hora propia, ceremonia con fecha y hora, editor de itinerario con fecha y hora, regalos, visibilidad de comentarios, botón de vista previa, sin botón de eliminar) usando `Formulario` con el esquema de `lib/validacion/invitacion.ts` (validación en cliente y servidor) en `components/admin/FormularioInvitacion.tsx`
+- [X] T053 [US2] Crear las páginas de alta y edición en `app/admin/invitaciones/nueva/page.tsx` y `app/admin/invitaciones/[id]/page.tsx`, y una lista básica en `app/admin/invitaciones/page.tsx`
+- [X] T054 [P] [US2] Crear la consulta de datos públicos de la invitación sin teléfonos, notas ni datos de otros invitados (principio VIII) en `lib/consultas/invitacion-publica.ts`
+- [X] T055 [P] [US2] Crear las secciones de la invitación en `components/invitacion/`: `Portada` (imagen/video con póster/carrusel), `CuentaRegresiva` (contra `fechaEvento`; "¡Hoy es el gran día!" / "¡Gracias por acompañarnos!"), `FechaEvento` con "Agregar a mi calendario", `Ceremonia` y `Fiesta` con mapa embebido diferido y "Cómo llegar", `Itinerario` ordenado con fecha y hora, `Vestimenta`, `Galeria`, `Regalos`; solo se renderizan las secciones activas sin huecos (HU-31)
+- [X] T056 [P] [US2] Implementar el link de Google Calendar (`ctz=America/Mexico_City`) y el generador `.ics` con `DTSTART` = `fechaEvento` en UTC (research R11) en `lib/calendario.ts`
+- [X] T057 [US2] Crear el Route Handler público del archivo `.ics` (solo si la invitación está activa) en `app/i/[slug]/evento.ics/route.ts`
+- [X] T058 [P] [US2] Crear el pie de la invitación con enlace a `/aviso-de-privacidad` (FR-049, principio VIII) en `components/invitacion/PieInvitacion.tsx`
+- [X] T059 [US2] Crear la vista previa ("Familia Ejemplo, tienen 2 pases reservados", confirmación y comentarios deshabilitados con "Vista previa"; 404 sin sesión, con otro cliente o slug inexistente; `Cache-Control: private, no-store` y `noindex`; sin registro de vistas; termina con `PieInvitacion`) en `app/i/[slug]/page.tsx` (contracts/rutas.md)
 
 **Checkpoint**: Se puede crear una invitación completa y verla en la vista previa.
 
@@ -171,14 +171,14 @@ Un solo proyecto Next.js en la raíz (ver plan.md → *Project Structure*): `app
 
 **Independent Test**: quickstart.md §1 pasos 6–7, §3 primera viñeta y §3b.
 
-- [ ] T060 [P] [US3] Escribir pruebas del límite de 300 para crear, editar e importar (`disponibles` y `sobran`, tabla de data-model.md) en `tests/unit/pases.test.ts`
-- [ ] T061 [US3] Implementar `validarLimitePases` y `MAX_PASES_INVITACION` (research R22) en `lib/reglas/pases.ts` hasta que pase T060 (`data-model.md` → `Invitado.pases`)
-- [ ] T062 [P] [US3] Crear el esquema Zod del invitado y la normalización de nombre en `lib/validacion/invitados.ts` — campos: `data-model.md` → `Invitado.nombre`, `Invitado.nombreNormalizado`, `Invitado.pases`, `Invitado.telefono`, `Invitado.notas`
-- [ ] T063 [US3] Implementar `guardarInvitado` (transacción con `SELECT … FOR UPDATE` sobre la invitación, `LIMITE_PASES` con `disponibles`, pases ≥ confirmados, genera `Invitado.token`), `eliminarInvitado` y `marcarEnviado` en `lib/acciones/invitados.ts` — campos: `data-model.md` → `Invitado.token`, `Invitado.enviado`, `Invitado.ultimoEnvioEn`, `Invitado.numeroEnvios`, `Confirmacion.pasesConfirmados`
-- [ ] T064 [P] [US3] Implementar el armado de links de WhatsApp con y sin teléfono y el mensaje prellenado (research R13) en `lib/whatsapp.ts`
-- [ ] T065 [US3] Crear el layout de invitación del panel con `requireAccesoInvitacion`, navegación y aviso de solo lectura si está inactiva en `app/panel/[invitacionId]/layout.tsx`
-- [ ] T066 [US3] Crear la página de invitados con formulario (muestra pases disponibles de 300; `Formulario` con el esquema de `lib/validacion/invitados.ts`, validación en cliente y servidor), eliminación con `ModalConfirmacion`, botones "Enviar por WhatsApp" y "Copiar link" en `app/panel/[invitacionId]/invitados/page.tsx` y `components/panel/ListaInvitados.tsx`
-- [ ] T067 [US3] Escribir la prueba de integración de dos altas simultáneas que no superan 300 en `tests/integracion/limite-pases.test.ts`
+- [X] T060 [P] [US3] Escribir pruebas del límite de 300 para crear, editar e importar (`disponibles` y `sobran`, tabla de data-model.md) en `tests/unit/pases.test.ts`
+- [X] T061 [US3] Implementar `validarLimitePases` y `MAX_PASES_INVITACION` (research R22) en `lib/reglas/pases.ts` hasta que pase T060 (`data-model.md` → `Invitado.pases`)
+- [X] T062 [P] [US3] Crear el esquema Zod del invitado y la normalización de nombre en `lib/validacion/invitados.ts` — campos: `data-model.md` → `Invitado.nombre`, `Invitado.nombreNormalizado`, `Invitado.pases`, `Invitado.telefono`, `Invitado.notas`
+- [X] T063 [US3] Implementar `guardarInvitado` (transacción con `SELECT … FOR UPDATE` sobre la invitación, `LIMITE_PASES` con `disponibles`, pases ≥ confirmados, genera `Invitado.token`), `eliminarInvitado` y `marcarEnviado` en `lib/acciones/invitados.ts` — campos: `data-model.md` → `Invitado.token`, `Invitado.enviado`, `Invitado.ultimoEnvioEn`, `Invitado.numeroEnvios`, `Confirmacion.pasesConfirmados`
+- [X] T064 [P] [US3] Implementar el armado de links de WhatsApp con y sin teléfono y el mensaje prellenado (research R13) en `lib/whatsapp.ts`
+- [X] T065 [US3] Crear el layout de invitación del panel con `requireAccesoInvitacion`, navegación y aviso de solo lectura si está inactiva en `app/panel/[invitacionId]/layout.tsx`
+- [X] T066 [US3] Crear la página de invitados con formulario (muestra pases disponibles de 300; `Formulario` con el esquema de `lib/validacion/invitados.ts`, validación en cliente y servidor), eliminación con `ModalConfirmacion`, botones "Enviar por WhatsApp" y "Copiar link" en `app/panel/[invitacionId]/invitados/page.tsx` y `components/panel/ListaInvitados.tsx`
+- [X] T067 [US3] Escribir la prueba de integración de dos altas simultáneas que no superan 300 en `tests/integracion/limite-pases.test.ts`
 
 **Checkpoint**: El cliente puede cargar y enviar invitaciones.
 
@@ -190,18 +190,18 @@ Un solo proyecto Next.js en la raíz (ver plan.md → *Project Structure*): `app
 
 **Independent Test**: quickstart.md §1 pasos 8–10, §2 y §3 (cierre de confirmaciones).
 
-- [ ] T068 [P] [US4] Escribir pruebas de reglas de confirmación en `tests/unit/confirmacion.test.ts`: 1 ≤ pases ≤ asignados (RN-05), abierta a las 23:59 h del día límite y cerrada a las 00:00 h del siguiente (RN-06), requiere invitación activa y `secConfirmacion`
-- [ ] T069 [P] [US4] Escribir pruebas de transiciones del comentario en `tests/unit/comentario.test.ts`: nuevo → PENDIENTE (también con PRIVADOS), editar APROBADO u OCULTO → PENDIENTE, mismo texto no cambia, vacío borra (estado nulo)
-- [ ] T070 [US4] Implementar `puedeConfirmar` y validación de pases en `lib/reglas/confirmacion.ts` hasta que pase T068 (`data-model.md` → `Confirmacion.asiste`, `Confirmacion.pasesConfirmados`, `Invitacion.fechaLimiteConfirmacion`)
-- [ ] T071 [US4] Implementar `siguienteEstadoComentario` en `lib/reglas/comentario.ts` hasta que pase T069 (`data-model.md` → `Confirmacion.comentario`, `Confirmacion.estadoComentario`)
-- [ ] T072 [P] [US4] Crear el esquema Zod de confirmación en `lib/validacion/confirmacion.ts` (`data-model.md` → `Confirmacion.comentario`)
-- [ ] T073 [US4] Implementar `confirmarAsistencia` (límite 20/h por token, transacción con `upsert` que relee pases y fecha límite, aplica `siguienteEstadoComentario`, actualiza `Confirmacion.modificadoEn` y `Confirmacion.comentarioModificadoEn`, devuelve resumen) en `lib/acciones/confirmacion.ts`
-- [ ] T074 [P] [US4] Crear el sobre animado que se abre a 1 s respetando `prefers-reduced-motion` en `components/invitacion/Sobre.tsx`
-- [ ] T075 [P] [US4] Crear el reproductor que inicia con la primera interacción (pointerdown/touchend/keydown/scroll, reintento si falla) y botón flotante pausa/reanuda (research R14) en `components/invitacion/Musica.tsx`
-- [ ] T076 [P] [US4] Crear el formulario de confirmación con comentario único (precarga respuesta y comentario, permite editar o borrar, agradecimiento con resumen, estado cerrado "No confirmaste a tiempo", modo deshabilitado "Vista previa"; `Formulario` con el esquema de `lib/validacion/confirmacion.ts`, validación en cliente y servidor) en `components/invitacion/Confirmacion.tsx`
-- [ ] T077 [P] [US4] Crear la lista de comentarios visible solo si `secComentarios`, visibilidad pública y estado APROBADO, firmados con el nombre del invitado, en `components/invitacion/ListaComentarios.tsx`
-- [ ] T078 [US4] Crear la página del link personalizado con sus estados (no existe / inactiva con festejados / abierta / cerrada), saludo "{nombre}, tienen {N} pases reservados", sobre, música y secciones; **todos los estados** —incluidos "no existe" e "inactiva"— terminan con `PieInvitacion` (FR-049), en `app/i/[slug]/[token]/page.tsx` (contracts/rutas.md)
-- [ ] T079 [US4] Integrar `Sobre`, `Musica`, `Confirmacion` deshabilitada y `ListaComentarios` en la vista previa `app/i/[slug]/page.tsx`
+- [X] T068 [P] [US4] Escribir pruebas de reglas de confirmación en `tests/unit/confirmacion.test.ts`: 1 ≤ pases ≤ asignados (RN-05), abierta a las 23:59 h del día límite y cerrada a las 00:00 h del siguiente (RN-06), requiere invitación activa y `secConfirmacion`
+- [X] T069 [P] [US4] Escribir pruebas de transiciones del comentario en `tests/unit/comentario.test.ts`: nuevo → PENDIENTE (también con PRIVADOS), editar APROBADO u OCULTO → PENDIENTE, mismo texto no cambia, vacío borra (estado nulo)
+- [X] T070 [US4] Implementar `puedeConfirmar` y validación de pases en `lib/reglas/confirmacion.ts` hasta que pase T068 (`data-model.md` → `Confirmacion.asiste`, `Confirmacion.pasesConfirmados`, `Invitacion.fechaLimiteConfirmacion`)
+- [X] T071 [US4] Implementar `siguienteEstadoComentario` en `lib/reglas/comentario.ts` hasta que pase T069 (`data-model.md` → `Confirmacion.comentario`, `Confirmacion.estadoComentario`)
+- [X] T072 [P] [US4] Crear el esquema Zod de confirmación en `lib/validacion/confirmacion.ts` (`data-model.md` → `Confirmacion.comentario`)
+- [X] T073 [US4] Implementar `confirmarAsistencia` (límite 20/h por token, transacción con `upsert` que relee pases y fecha límite, aplica `siguienteEstadoComentario`, actualiza `Confirmacion.modificadoEn` y `Confirmacion.comentarioModificadoEn`, devuelve resumen) en `lib/acciones/confirmacion.ts`
+- [X] T074 [P] [US4] Crear el sobre animado que se abre a 1 s respetando `prefers-reduced-motion` en `components/invitacion/Sobre.tsx`
+- [X] T075 [P] [US4] Crear el reproductor que inicia con la primera interacción (pointerdown/touchend/keydown/scroll, reintento si falla) y botón flotante pausa/reanuda (research R14) en `components/invitacion/Musica.tsx`
+- [X] T076 [P] [US4] Crear el formulario de confirmación con comentario único (precarga respuesta y comentario, permite editar o borrar, agradecimiento con resumen, estado cerrado "No confirmaste a tiempo", modo deshabilitado "Vista previa"; `Formulario` con el esquema de `lib/validacion/confirmacion.ts`, validación en cliente y servidor) en `components/invitacion/Confirmacion.tsx`
+- [X] T077 [P] [US4] Crear la lista de comentarios visible solo si `secComentarios`, visibilidad pública y estado APROBADO, firmados con el nombre del invitado, en `components/invitacion/ListaComentarios.tsx`
+- [X] T078 [US4] Crear la página del link personalizado con sus estados (no existe / inactiva con festejados / abierta / cerrada), saludo "{nombre}, tienen {N} pases reservados", sobre, música y secciones; **todos los estados** —incluidos "no existe" e "inactiva"— terminan con `PieInvitacion` (FR-049), en `app/i/[slug]/[token]/page.tsx` (contracts/rutas.md)
+- [X] T079 [US4] Integrar `Sobre`, `Musica`, `Confirmacion` deshabilitada y `ListaComentarios` en la vista previa `app/i/[slug]/page.tsx`
 
 **Checkpoint**: Flujo P1 completo de punta a punta (MVP).
 
@@ -213,8 +213,8 @@ Un solo proyecto Next.js en la raíz (ver plan.md → *Project Structure*): `app
 
 **Independent Test**: quickstart.md §7.
 
-- [ ] T080 [US5] Implementar `activarInvitacion` y `desactivarInvitacion` con las transiciones de data-model.md en `lib/acciones/invitaciones.ts` (`data-model.md` → `Invitacion.modoActivacion`)
-- [ ] T081 [US5] Ampliar el reporte de invitaciones con estado Activa/Inactiva, fecha de desactivación automática y botones activar/desactivar (sin eliminar) en `app/admin/invitaciones/page.tsx`
+- [X] T080 [US5] Implementar `activarInvitacion` y `desactivarInvitacion` con las transiciones de data-model.md en `lib/acciones/invitaciones.ts` (`data-model.md` → `Invitacion.modoActivacion`)
+- [X] T081 [US5] Ampliar el reporte de invitaciones con estado Activa/Inactiva, fecha de desactivación automática y botones activar/desactivar (sin eliminar) en `app/admin/invitaciones/page.tsx`
 
 **Checkpoint**: Las invitaciones vencidas e inactivas se comportan según HU-12.
 
@@ -226,12 +226,12 @@ Un solo proyecto Next.js en la raíz (ver plan.md → *Project Structure*): `app
 
 **Independent Test**: quickstart.md §1 paso 5 (pagos) y §2 último punto.
 
-- [ ] T082 [P] [US6] Escribir pruebas de la advertencia de exceso al registrar y al editar (`pagado − anterior + nuevo`) y del cálculo de saldo en `tests/unit/pagos.test.ts`
-- [ ] T083 [US6] Implementar `excedeTotal` y `saldo` en `lib/reglas/pagos.ts` hasta que pase T082 (`data-model.md` → `Pago.montoCentavos`, `Venta.precioCentavos`)
-- [ ] T084 [P] [US6] Crear esquemas Zod de precio y pago en `lib/validacion/ventas.ts` — campos: `data-model.md` → `Venta.precioCentavos`, `Pago.fecha`, `Pago.montoCentavos`, `Pago.metodo`, `Pago.nota`, `Ajustes.precioBaseCentavos`
-- [ ] T085 [US6] Implementar `ajustarPrecioVenta`, `registrarPago`, `editarPago` y `eliminarPago` (`EXCEDE_TOTAL` con `confirmarExceso`) en `lib/acciones/ventas.ts`
-- [ ] T086 [US6] Crear la pantalla de venta (fecha de venta de solo lectura, precio ajustable, pagos con registrar/editar/eliminar con `ModalConfirmacion`; formularios con `Formulario` y los esquemas de `lib/validacion/ventas.ts`, validación en cliente y servidor; total/pagado/saldo en MXN; sin eliminar la venta) en `app/admin/invitaciones/[id]/venta/page.tsx`
-- [ ] T087 [US6] Implementar `guardarPrecioBase` en `lib/acciones/ajustes.ts` y la sección de precio base (con `Formulario` y el esquema de `lib/validacion/ventas.ts`) en `app/admin/ajustes/page.tsx`
+- [X] T082 [P] [US6] Escribir pruebas de la advertencia de exceso al registrar y al editar (`pagado − anterior + nuevo`) y del cálculo de saldo en `tests/unit/pagos.test.ts`
+- [X] T083 [US6] Implementar `excedeTotal` y `saldo` en `lib/reglas/pagos.ts` hasta que pase T082 (`data-model.md` → `Pago.montoCentavos`, `Venta.precioCentavos`)
+- [X] T084 [P] [US6] Crear esquemas Zod de precio y pago en `lib/validacion/ventas.ts` — campos: `data-model.md` → `Venta.precioCentavos`, `Pago.fecha`, `Pago.montoCentavos`, `Pago.metodo`, `Pago.nota`, `Ajustes.precioBaseCentavos`
+- [X] T085 [US6] Implementar `ajustarPrecioVenta`, `registrarPago`, `editarPago` y `eliminarPago` (`EXCEDE_TOTAL` con `confirmarExceso`) en `lib/acciones/ventas.ts`
+- [X] T086 [US6] Crear la pantalla de venta (fecha de venta de solo lectura, precio ajustable, pagos con registrar/editar/eliminar con `ModalConfirmacion`; formularios con `Formulario` y los esquemas de `lib/validacion/ventas.ts`, validación en cliente y servidor; total/pagado/saldo en MXN; sin eliminar la venta) en `app/admin/invitaciones/[id]/venta/page.tsx`
+- [X] T087 [US6] Implementar `guardarPrecioBase` en `lib/acciones/ajustes.ts` y la sección de precio base (con `Formulario` y el esquema de `lib/validacion/ventas.ts`) en `app/admin/ajustes/page.tsx`
 
 **Checkpoint**: Control comercial por invitación operativo.
 
@@ -243,12 +243,12 @@ Un solo proyecto Next.js en la raíz (ver plan.md → *Project Structure*): `app
 
 **Independent Test**: quickstart.md §1 pasos 10–12 (grupos del resumen y columnas de exportación).
 
-- [ ] T088 [P] [US7] Crear la consulta del resumen (días restantes al evento y a la fecha límite, invitados, pases asignados/300, grupos **Confirmados / Rechazados / Pendientes** con número de invitados y de pases según la tabla "Grupos del resumen" de `data-model.md` → `Confirmacion.asiste`, `Confirmacion.pasesConfirmados`, `Invitado.pases`, enviados vs. no enviados, vistos sin confirmar con número de vistas, itinerario ordenado) en `lib/consultas/resumen.ts`
-- [ ] T089 [US7] Crear el tablero (tarjeta por grupo con invitados y pases, "N / 300", botón de vista previa) en `app/panel/[invitacionId]/page.tsx`
-- [ ] T090 [P] [US7] Crear la consulta de seguimiento con filtros (pendientes, confirmados, rechazados, no enviados, vistos sin confirmar) en `lib/consultas/seguimiento.ts`
-- [ ] T091 [US7] Agregar columnas de seguimiento (envío, vistas, última vista, confirmación, comentario) y filtros a `components/panel/ListaInvitados.tsx`
-- [ ] T092 [P] [US7] Implementar la exportación de seguimiento con **todas** las columnas de contracts/excel.md (incluye teléfono, notas, link y estado del comentario, aunque no se vean en la lista), respetando el filtro activo y con fechas en CDMX, en `lib/excel/exportar.ts`
-- [ ] T093 [US7] Crear el Route Handler autenticado de exportación en `app/panel/[invitacionId]/invitados/exportar.xlsx/route.ts`
+- [X] T088 [P] [US7] Crear la consulta del resumen (días restantes al evento y a la fecha límite, invitados, pases asignados/300, grupos **Confirmados / Rechazados / Pendientes** con número de invitados y de pases según la tabla "Grupos del resumen" de `data-model.md` → `Confirmacion.asiste`, `Confirmacion.pasesConfirmados`, `Invitado.pases`, enviados vs. no enviados, vistos sin confirmar con número de vistas, itinerario ordenado) en `lib/consultas/resumen.ts`
+- [X] T089 [US7] Crear el tablero (tarjeta por grupo con invitados y pases, "N / 300", botón de vista previa) en `app/panel/[invitacionId]/page.tsx`
+- [X] T090 [P] [US7] Crear la consulta de seguimiento con filtros (pendientes, confirmados, rechazados, no enviados, vistos sin confirmar) en `lib/consultas/seguimiento.ts`
+- [X] T091 [US7] Agregar columnas de seguimiento (envío, vistas, última vista, confirmación, comentario) y filtros a `components/panel/ListaInvitados.tsx`
+- [X] T092 [P] [US7] Implementar la exportación de seguimiento con **todas** las columnas de contracts/excel.md (incluye teléfono, notas, link y estado del comentario, aunque no se vean en la lista), respetando el filtro activo y con fechas en CDMX, en `lib/excel/exportar.ts`
+- [X] T093 [US7] Crear el Route Handler autenticado de exportación en `app/panel/[invitacionId]/invitados/exportar.xlsx/route.ts`
 
 **Checkpoint**: El cliente ve el estado de su evento y exporta su lista.
 
@@ -260,11 +260,11 @@ Un solo proyecto Next.js en la raíz (ver plan.md → *Project Structure*): `app
 
 **Independent Test**: quickstart.md §4.
 
-- [ ] T094 [P] [US8] Escribir pruebas de importación en `tests/unit/excel-importacion.test.ts`: filas sin nombre, pases no numéricos o < 1, teléfono inválido, notas largas, duplicados (en invitación y dentro del archivo), archivo no `.xlsx` o sin columnas, encabezados sin distinguir mayúsculas/acentos, y límite de 300 con todas las filas válidas (280 + 30 → sobran 10; omitir duplicados no reduce el cálculo)
-- [ ] T095 [US8] Implementar la plantilla y el parseo/validación por fila de contracts/excel.md en `lib/excel/importar.ts` hasta que pase T094 (`data-model.md` → `Invitado.nombre`, `Invitado.pases`, `Invitado.telefono`, `Invitado.notas`, `Invitado.nombreNormalizado`)
-- [ ] T096 [US8] Crear el Route Handler autenticado de la plantilla en `app/panel/[invitacionId]/invitados/plantilla.xlsx/route.ts`
-- [ ] T097 [US8] Implementar `previsualizarImportacion` y `confirmarImportacion` (relee el archivo, transacción con bloqueo, `LIMITE_PASES` con `sobran`, genera tokens) en `lib/acciones/importacion.ts`
-- [ ] T098 [US8] Crear la página de importación (descargar plantilla, subir, vista previa con válidas/errores/advertencias y pases actuales/a importar/sobran, elegir omitir o importar duplicados, confirmar) en `app/panel/[invitacionId]/importar/page.tsx`
+- [X] T094 [P] [US8] Escribir pruebas de importación en `tests/unit/excel-importacion.test.ts`: filas sin nombre, pases no numéricos o < 1, teléfono inválido, notas largas, duplicados (en invitación y dentro del archivo), archivo no `.xlsx` o sin columnas, encabezados sin distinguir mayúsculas/acentos, y límite de 300 con todas las filas válidas (280 + 30 → sobran 10; omitir duplicados no reduce el cálculo)
+- [X] T095 [US8] Implementar la plantilla y el parseo/validación por fila de contracts/excel.md en `lib/excel/importar.ts` hasta que pase T094 (`data-model.md` → `Invitado.nombre`, `Invitado.pases`, `Invitado.telefono`, `Invitado.notas`, `Invitado.nombreNormalizado`)
+- [X] T096 [US8] Crear el Route Handler autenticado de la plantilla en `app/panel/[invitacionId]/invitados/plantilla.xlsx/route.ts`
+- [X] T097 [US8] Implementar `previsualizarImportacion` y `confirmarImportacion` (relee el archivo, transacción con bloqueo, `LIMITE_PASES` con `sobran`, genera tokens) en `lib/acciones/importacion.ts`
+- [X] T098 [US8] Crear la página de importación (descargar plantilla, subir, vista previa con válidas/errores/advertencias y pases actuales/a importar/sobran, elegir omitir o importar duplicados, confirmar) en `app/panel/[invitacionId]/importar/page.tsx`
 
 **Checkpoint**: Importación completa con reglas del spec.
 
@@ -276,8 +276,8 @@ Un solo proyecto Next.js en la raíz (ver plan.md → *Project Structure*): `app
 
 **Independent Test**: quickstart.md §6 (comentarios).
 
-- [ ] T099 [US9] Implementar `moderarComentario` (solo con visibilidad pública, aunque `secComentarios` esté apagada) en `lib/acciones/comentarios.ts` (`data-model.md` → `Confirmacion.estadoComentario`, `Invitacion.visibilidadComentarios`, `Invitacion.secComentarios`)
-- [ ] T100 [US9] Crear la página de comentarios (uno por invitado, estado, aprobar/ocultar si públicos, solo lectura si privados, aviso si la sección está apagada) en `app/panel/[invitacionId]/comentarios/page.tsx`
+- [X] T099 [US9] Implementar `moderarComentario` (solo con visibilidad pública, aunque `secComentarios` esté apagada) en `lib/acciones/comentarios.ts` (`data-model.md` → `Confirmacion.estadoComentario`, `Invitacion.visibilidadComentarios`, `Invitacion.secComentarios`)
+- [X] T100 [US9] Crear la página de comentarios (uno por invitado, estado, aprobar/ocultar si públicos, solo lectura si privados, aviso si la sección está apagada) en `app/panel/[invitacionId]/comentarios/page.tsx`
 
 **Checkpoint**: Moderación completa.
 
@@ -289,7 +289,7 @@ Un solo proyecto Next.js en la raíz (ver plan.md → *Project Structure*): `app
 
 **Independent Test**: quickstart.md §9.
 
-- [ ] T101 [US10] Crear la página de galería con `SubidaCloudinary` (uso `GALERIA`), contador 30 y eliminación con `ModalConfirmacion` en `app/panel/[invitacionId]/galeria/page.tsx` (`data-model.md` → `Archivo.uso`, `Archivo.bytes`, `Archivo.formato`)
+- [X] T101 [US10] Crear la página de galería con `SubidaCloudinary` (uso `GALERIA`), contador 30 y eliminación con `ModalConfirmacion` en `app/panel/[invitacionId]/galeria/page.tsx` (`data-model.md` → `Archivo.uso`, `Archivo.bytes`, `Archivo.formato`)
 
 **Checkpoint**: Galería administrable por el cliente.
 
@@ -301,8 +301,8 @@ Un solo proyecto Next.js en la raíz (ver plan.md → *Project Structure*): `app
 
 **Independent Test**: quickstart.md §5.
 
-- [ ] T102 [US11] Implementar `registrarVista` (cookie anónima `vid`, ignora sesiones de cliente/admin, descarta < 30 min del mismo `vid`, actualiza contadores) en `lib/acciones/vistas.ts` — campos: `data-model.md` → `Vista.visitanteId`, `Vista.fecha`, `Invitado.vistasTotales`, `Invitado.ultimaVistaEn`
-- [ ] T103 [US11] Crear el componente cliente que llama `registrarVista` al montar y montarlo solo en `app/i/[slug]/[token]/page.tsx`, en `components/invitacion/RegistroVista.tsx`
+- [X] T102 [US11] Implementar `registrarVista` (cookie anónima `vid`, ignora sesiones de cliente/admin, descarta < 30 min del mismo `vid`, actualiza contadores) en `lib/acciones/vistas.ts` — campos: `data-model.md` → `Vista.visitanteId`, `Vista.fecha`, `Invitado.vistasTotales`, `Invitado.ultimaVistaEn`
+- [X] T103 [US11] Crear el componente cliente que llama `registrarVista` al montar y montarlo solo en `app/i/[slug]/[token]/page.tsx`, en `components/invitacion/RegistroVista.tsx`
 
 **Checkpoint**: Vistas y "vistos sin confirmar" con datos reales.
 
@@ -314,14 +314,14 @@ Un solo proyecto Next.js en la raíz (ver plan.md → *Project Structure*): `app
 
 **Independent Test**: quickstart.md §6 (reseña publicada en `/`) y §8 (límite del formulario de contacto); HU-01 en 3 tamaños.
 
-- [ ] T104 [P] [US12] Crear el esquema Zod del contacto con honeypot en `lib/validacion/contacto.ts` — campos: `data-model.md` → `MensajeContacto.nombre`, `MensajeContacto.telefono`, `MensajeContacto.correo`, `MensajeContacto.tipoEvento`, `MensajeContacto.mensaje`
-- [ ] T105 [US12] Implementar `enviarContacto` (5/h por IP) en `lib/acciones/contacto.ts`
-- [ ] T106 [P] [US12] Crear las secciones públicas `Hero` (video o imagen de respaldo), `Trabajos`, `Resenas` (solo publicadas), `Contacto` (WhatsApp + formulario con `Formulario` y el esquema de `lib/validacion/contacto.ts`, validación en cliente y servidor) y `PiePagina` (redes, aviso de privacidad, derechos; datos provisionales de `lib/negocio.ts`) en `components/publico/`
-- [ ] T107 [US12] Crear la página pública con encabezado "Ver mi invitación" en `app/(publico)/page.tsx`
-- [ ] T108 [P] [US12] Crear el aviso de privacidad en `app/(publico)/aviso-de-privacidad/page.tsx`
-- [ ] T109 [US12] Implementar `moderarResena`, `guardarTrabajo` (si cambia la imagen, borra la anterior en Cloudinary vía T035), `eliminarTrabajo` (borra en Cloudinary), `ordenarTrabajos` y `marcarMensajeAtendido` en `lib/acciones/publico-admin.ts` — campos: `data-model.md` → `Resena.estado`, `TrabajoRealizado.imagenId`, `TrabajoRealizado.titulo`, `TrabajoRealizado.tipoEvento`, `TrabajoRealizado.url`, `TrabajoRealizado.orden`, `MensajeContacto.atendido`
-- [ ] T110 [P] [US12] Crear las páginas de administración `app/admin/resenas/page.tsx`, `app/admin/trabajos/page.tsx` y `app/admin/mensajes/page.tsx`
-- [ ] T111 [US12] Agregar la subida de imagen y video del hero a `app/admin/ajustes/page.tsx`; reemplazar cualquiera de los dos borra el anterior en Cloudinary vía T035 (`data-model.md` → `Ajustes.heroImagenId`, `Ajustes.heroVideoId`)
+- [X] T104 [P] [US12] Crear el esquema Zod del contacto con honeypot en `lib/validacion/contacto.ts` — campos: `data-model.md` → `MensajeContacto.nombre`, `MensajeContacto.telefono`, `MensajeContacto.correo`, `MensajeContacto.tipoEvento`, `MensajeContacto.mensaje`
+- [X] T105 [US12] Implementar `enviarContacto` (5/h por IP) en `lib/acciones/contacto.ts`
+- [X] T106 [P] [US12] Crear las secciones públicas `Hero` (video o imagen de respaldo), `Trabajos`, `Resenas` (solo publicadas), `Contacto` (WhatsApp + formulario con `Formulario` y el esquema de `lib/validacion/contacto.ts`, validación en cliente y servidor) y `PiePagina` (redes, aviso de privacidad, derechos; datos provisionales de `lib/negocio.ts`) en `components/publico/`
+- [X] T107 [US12] Crear la página pública con encabezado "Ver mi invitación" en `app/(publico)/page.tsx`
+- [X] T108 [P] [US12] Crear el aviso de privacidad en `app/(publico)/aviso-de-privacidad/page.tsx`
+- [X] T109 [US12] Implementar `moderarResena`, `guardarTrabajo` (si cambia la imagen, borra la anterior en Cloudinary vía T035), `eliminarTrabajo` (borra en Cloudinary), `ordenarTrabajos` y `marcarMensajeAtendido` en `lib/acciones/publico-admin.ts` — campos: `data-model.md` → `Resena.estado`, `TrabajoRealizado.imagenId`, `TrabajoRealizado.titulo`, `TrabajoRealizado.tipoEvento`, `TrabajoRealizado.url`, `TrabajoRealizado.orden`, `MensajeContacto.atendido`
+- [X] T110 [P] [US12] Crear las páginas de administración `app/admin/resenas/page.tsx`, `app/admin/trabajos/page.tsx` y `app/admin/mensajes/page.tsx`
+- [X] T111 [US12] Agregar la subida de imagen y video del hero a `app/admin/ajustes/page.tsx`; reemplazar cualquiera de los dos borra el anterior en Cloudinary vía T035 (`data-model.md` → `Ajustes.heroImagenId`, `Ajustes.heroVideoId`)
 
 **Checkpoint**: Página pública completa y administrable.
 
@@ -333,8 +333,8 @@ Un solo proyecto Next.js en la raíz (ver plan.md → *Project Structure*): `app
 
 **Independent Test**: quickstart.md §1 paso 5 (fecha de venta) y §2 (pago a las 23:30 h).
 
-- [ ] T112 [US13] Implementar `obtenerReportes` con rango en días CDMX, ventas agrupadas por `data-model.md` → `Venta.fechaVenta` e ingresos por `Pago.fecha` usando `claveDiaCdmx`/`claveMesCdmx`, saldos > 0 e invitaciones activas en `lib/consultas/reportes.ts`
-- [ ] T113 [US13] Crear el tablero de reportes con filtro de rango y tablas responsivas en `app/admin/page.tsx`
+- [X] T112 [US13] Implementar `obtenerReportes` con rango en días CDMX, ventas agrupadas por `data-model.md` → `Venta.fechaVenta` e ingresos por `Pago.fecha` usando `claveDiaCdmx`/`claveMesCdmx`, saldos > 0 e invitaciones activas en `lib/consultas/reportes.ts`
+- [X] T113 [US13] Crear el tablero de reportes con filtro de rango y tablas responsivas en `app/admin/page.tsx`
 
 **Checkpoint**: Reportes de negocio.
 
@@ -346,7 +346,7 @@ Un solo proyecto Next.js en la raíz (ver plan.md → *Project Structure*): `app
 
 **Independent Test**: como admin, abrir el panel de un cliente y agregar un invitado (cubierto también por T029).
 
-- [ ] T114 [US14] Agregar enlaces "Abrir panel" en `app/admin/clientes/[id]/page.tsx` y `app/admin/invitaciones/page.tsx`, y un aviso "Viendo como administrador" en `app/panel/[invitacionId]/layout.tsx`
+- [X] T114 [US14] Agregar enlaces "Abrir panel" en `app/admin/clientes/[id]/page.tsx` y `app/admin/invitaciones/page.tsx`, y un aviso "Viendo como administrador" en `app/panel/[invitacionId]/layout.tsx`
 
 **Checkpoint**: Acceso total verificado.
 
@@ -358,8 +358,8 @@ Un solo proyecto Next.js en la raíz (ver plan.md → *Project Structure*): `app
 
 **Independent Test**: quickstart.md §6 (reseña).
 
-- [ ] T115 [US15] Crear el esquema Zod de la reseña en `lib/validacion/resenas.ts` e implementar `guardarResena` (una por invitación, queda PENDIENTE) en `lib/acciones/resenas.ts` (`data-model.md` → `Resena.invitacionId`, `Resena.calificacion`, `Resena.texto`, `Resena.estado`)
-- [ ] T116 [US15] Crear la página de reseña con estrellas 1–5 (`Formulario` con el esquema de `lib/validacion/resenas.ts`, validación en cliente y servidor) en `app/panel/[invitacionId]/resena/page.tsx`
+- [X] T115 [US15] Crear el esquema Zod de la reseña en `lib/validacion/resenas.ts` e implementar `guardarResena` (una por invitación, queda PENDIENTE) en `lib/acciones/resenas.ts` (`data-model.md` → `Resena.invitacionId`, `Resena.calificacion`, `Resena.texto`, `Resena.estado`)
+- [X] T116 [US15] Crear la página de reseña con estrellas 1–5 (`Formulario` con el esquema de `lib/validacion/resenas.ts`, validación en cliente y servidor) en `app/panel/[invitacionId]/resena/page.tsx`
 
 **Checkpoint**: Reseñas alimentan la página pública.
 
@@ -371,8 +371,8 @@ Un solo proyecto Next.js en la raíz (ver plan.md → *Project Structure*): `app
 
 **Independent Test**: contraseña actual incorrecta o nueva corta se rechazan; con datos correctos se cambia y se cierran otras sesiones.
 
-- [ ] T117 [US16] Implementar `cambiarContrasena` (nueva con el esquema de contraseña de `lib/validacion/comunes.ts`, RN-16; invalida otras sesiones) en `lib/acciones/sesion.ts`
-- [ ] T118 [US16] Crear la página de cuenta con `Formulario` y el esquema de cambio de contraseña (validación en cliente y servidor) en `app/panel/cuenta/page.tsx`
+- [X] T117 [US16] Implementar `cambiarContrasena` (nueva con el esquema de contraseña de `lib/validacion/comunes.ts`, RN-16; invalida otras sesiones) en `lib/acciones/sesion.ts`
+- [X] T118 [US16] Crear la página de cuenta con `Formulario` y el esquema de cambio de contraseña (validación en cliente y servidor) en `app/panel/cuenta/page.tsx`
 
 **Checkpoint**: Todas las historias completas.
 
@@ -382,15 +382,15 @@ Un solo proyecto Next.js en la raíz (ver plan.md → *Project Structure*): `app
 
 **Purpose**: Verificación responsiva obligatoria, rendimiento, seguridad y validación final.
 
-- [ ] T119 [P] Escribir el E2E del flujo P1 (quickstart §1) en `tests/e2e/flujo-p1.spec.ts`, ejecutado en los tres proyectos de viewport sin desbordes horizontales (principio IV)
-- [ ] T120 [P] Escribir el E2E de seguridad y vista previa (quickstart §8) en `tests/e2e/seguridad.spec.ts`
-- [ ] T121 [P] Escribir el E2E de importación, comentarios y activación (quickstart §4, §6, §7, usando `tests/fixtures/invitaciones-vencidas.ts`) en `tests/e2e/panel.spec.ts`
-- [ ] T122 Revisar que ninguna respuesta pública (HTML y Server Actions de `app/i/`) incluya teléfonos, notas ni datos de otros invitados (principio VIII) y documentar el resultado en `specs/001-invitaciones-digitales/revision-privacidad.md`
-- [ ] T123 Medir con Lighthouse móvil "Slow 4G" `/i/[slug]/[token]` (< 3 s) y ajustar prioridades de imagen, póster de video y carga diferida en `components/invitacion/Portada.tsx`
-- [ ] T124 [P] Buscar `any` sin justificación y conversiones de fecha fuera de `lib/fechas.ts` (principio II y VII) con `npx tsc --noEmit` y `npm run lint`, y corregir en los archivos señalados
+- [X] T119 [P] Escribir el E2E del flujo P1 (quickstart §1) en `tests/e2e/flujo-p1.spec.ts`, ejecutado en los tres proyectos de viewport sin desbordes horizontales (principio IV)
+- [X] T120 [P] Escribir el E2E de seguridad y vista previa (quickstart §8) en `tests/e2e/seguridad.spec.ts`
+- [X] T121 [P] Escribir el E2E de importación, comentarios y activación (quickstart §4, §6, §7, usando `tests/fixtures/invitaciones-vencidas.ts`) en `tests/e2e/panel.spec.ts`
+- [X] T122 Revisar que ninguna respuesta pública (HTML y Server Actions de `app/i/`) incluya teléfonos, notas ni datos de otros invitados (principio VIII) y documentar el resultado en `specs/001-invitaciones-digitales/revision-privacidad.md`
+- [X] T123 Medir con Lighthouse móvil "Slow 4G" `/i/[slug]/[token]` (< 3 s) y ajustar prioridades de imagen, póster de video y carga diferida en `components/invitacion/Portada.tsx`
+- [X] T124 [P] Buscar `any` sin justificación y conversiones de fecha fuera de `lib/fechas.ts` (principio II y VII) con `npx tsc --noEmit` y `npm run lint`, y corregir en los archivos señalados
 - [X] T125 [P] Decidir y aplicar la alineación de `@types/node` con Node 24.12.0 (plan.md, nota) en `package.json` — hecho en la Fase 1: `@types/node` ^24 (lo exige Vitest 5)
-- [ ] T126 Configurar el despliegue en Vercel: script `build` = `prisma migrate deploy && next build` en `package.json`; conectar **Prisma Postgres** al proyecto (una base para Production y otra para Preview) y verificar que `DATABASE_URL` sea la cadena directa `postgres://…` (no `prisma+postgres://…`); cargar las demás variables de quickstart.md; ejecutar una vez la semilla contra Production; documentar todo en `specs/001-invitaciones-digitales/despliegue-vercel.md` (principio VII, research R18)
-- [ ] T127 Ejecutar toda la validación de `specs/001-invitaciones-digitales/quickstart.md` (incluye §11 despliegue) y marcar los resultados en ese mismo archivo
+- [ ] T126 Configurar el despliegue en Vercel: script `build` = `prisma migrate deploy && next build` en `package.json`; conectar **Prisma Postgres** al proyecto (una base para Production y otra para Preview) y verificar que `DATABASE_URL` sea la cadena directa `postgres://…` (no `prisma+postgres://…`); cargar las demás variables de quickstart.md; ejecutar una vez la semilla contra Production; documentar todo en `specs/001-invitaciones-digitales/despliegue-vercel.md` (principio VII, research R18) — **Avance (2026-12-18)**: repositorio listo (`postinstall`, `vercel-build`, `engines`) y guía escrita; falta conectar Prisma Postgres y las variables en Vercel y correr la semilla (requiere la cuenta del negocio)
+- [X] T127 Ejecutar toda la validación de `specs/001-invitaciones-digitales/quickstart.md` (incluye §11 despliegue) y marcar los resultados en ese mismo archivo — resultados al final de quickstart.md; §9 HEIC/video del hero, §11 y §12 quedan pendientes
 - [ ] T128 **Requiere datos del negocio** — Reemplazar contenido provisional (pie de página y video del hero): poner los datos reales de contacto, redes y derechos en `lib/negocio.ts` (quitar las marcas `// PROVISIONAL`) y subir el video final del hero desde `app/admin/ajustes/page.tsx` (preguntas abiertas 2 y 3 del spec)
 
 ---

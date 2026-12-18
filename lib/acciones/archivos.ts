@@ -1,5 +1,6 @@
 "use server";
 
+import { updateTag } from "next/cache";
 import { z } from "zod";
 import { db } from "@/lib/db";
 import { ErrorAcceso, requireAccesoInvitacion, requireAdmin, resultadoDeErrorAcceso } from "@/lib/auth/dal";
@@ -13,6 +14,7 @@ import {
   REGLAS_USO,
   type FirmaSubida,
 } from "@/lib/cloudinary";
+import { ETIQUETA_PAGINA_PUBLICA } from "@/lib/consultas/etiquetas-cache";
 import { exito, fallo, MENSAJE_REVISA_CAMPOS, type Resultado } from "@/lib/resultado";
 import { id } from "@/lib/validacion/comunes";
 import { UsoArchivo, type TipoArchivo } from "@/lib/generated/prisma/enums";
@@ -23,6 +25,11 @@ import { UsoArchivo, type TipoArchivo } from "@/lib/generated/prisma/enums";
 const usoArchivo = z.enum(Object.values(UsoArchivo) as [UsoArchivo, ...UsoArchivo[]], {
   error: "Uso de archivo inválido.",
 });
+
+/** Archivos que se ven en la página pública (hero y trabajos): al cambiar, se invalida su caché. */
+function invalidarPaginaPublica(uso: UsoArchivo) {
+  if (!REGLAS_USO[uso].deInvitacion) updateTag(ETIQUETA_PAGINA_PUBLICA);
+}
 
 const MENSAJE_GALERIA_LLENA = `La galería ya tiene ${MAXIMO_GALERIA} imágenes; elimina alguna para subir otra.`;
 
@@ -174,6 +181,7 @@ export async function registrarArchivo(
     for (const anterior of anteriores) {
       await destruirEnCloudinary(anterior.publicId, anterior.tipo);
     }
+    invalidarPaginaPublica(uso);
 
     return exito({
       id: nuevo.id,
@@ -217,6 +225,7 @@ export async function eliminarArchivo(entrada: z.input<typeof esquemaEliminar>):
     // Primero la BD (las referencias de música y hero quedan en null), luego Cloudinary.
     await db.archivo.delete({ where: { id: archivo.id } });
     await destruirEnCloudinary(archivo.publicId, archivo.tipo);
+    invalidarPaginaPublica(archivo.uso);
     return exito();
   } catch (error) {
     return resultadoDeErrorAcceso(error);

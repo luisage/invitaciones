@@ -11,3 +11,8 @@ export const ETIQUETA_TIPO_EVENTO: Record<TipoEvento, string> = {
   BABY_SHOWER: "Baby shower",
   OTRO: "Otro",
 };
+
+/** Título del evento para el calendario: "Boda de Ana & Luis", "XV años de Sofía". */
+export function tituloEvento(tipo: TipoEvento, festejados: string): string {
+  return tipo === "OTRO" ? festejados : `${ETIQUETA_TIPO_EVENTO[tipo]} de ${festejados}`;
+}

@@ -142,3 +142,28 @@ export function utcAValorDatetimeLocal(fecha: Date): string {
 export function utcAValorFecha(fecha: Date): ClaveDia {
   return claveDiaCdmx(fecha);
 }
+
+/** Instante en UTC con formato compacto de calendarios: "20270314T190000Z" (.ics y Google). */
+export function formatoCalendarioUtc(fecha: Date): string {
+  return format(new TZDate(fecha.getTime(), "UTC"), "yyyyMMdd'T'HHmmss'Z'");
+}
+
+/** "domingo 14 de marzo · 16:00 h" (itinerario). */
+export function formatearDiaCortoYHora(fecha: Date): string {
+  return format(utcACdmx(fecha), "EEEE d 'de' MMMM · HH:mm 'h'", { locale: es });
+}
+
+/** Año en curso en CDMX (texto de derechos del pie). No usa la zona del servidor. */
+export function anioCdmx(ahora: Date = new Date()): number {
+  return Number(claveDiaCdmx(ahora).slice(0, 4));
+}
+
+/** "2026-12" → "diciembre de 2026" (reportes por mes). */
+export function formatearMes(claveMes: string): string {
+  return format(utcACdmx(diaCdmxAUtc(`${claveMes}-01`)), "MMMM 'de' yyyy", { locale: es });
+}
+
+/** Primer día del mes de CDMX que contiene `dia`: "2026-12-18" → "2026-12-01". */
+export function inicioDeMes(dia: ClaveDia): ClaveDia {
+  return `${dia.slice(0, 7)}-01`;
+}

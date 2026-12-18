@@ -45,6 +45,7 @@ next-env.d.ts
 /lib/generated/
 
 # playwright
+/.next-e2e/
 /test-results/
 /playwright-report/
 /blob-report/

@@ -1,5 +1,6 @@
 import "server-only";
 import { createHmac, randomBytes } from "node:crypto";
+import { io } from "next/cache";
 import { cookies } from "next/headers";
 import { db } from "@/lib/db";
 import { entorno, esProduccion } from "@/lib/entorno";
@@ -93,6 +94,9 @@ export async function invalidarSesionesDeUsuario(
 export async function leerSesionDeCookie(): Promise<SesionUsuario | null> {
   const token = (await cookies()).get(NOMBRE_COOKIE_SESION)?.value;
   if (!token) return null;
+  // La validación compara con la hora actual: con Cache Components hay que declararlo (io) para
+  // que no se intente fijar en un prerender.
+  await io();
   return validarTokenSesion(token);
 }
 

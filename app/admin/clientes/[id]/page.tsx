@@ -10,6 +10,7 @@ import {
 import { obtenerCliente } from "@/lib/consultas/clientes";
 import { ETIQUETA_TIPO_EVENTO } from "@/lib/etiquetas";
 import { formatearDia } from "@/lib/fechas";
+import { paraPagina } from "@/lib/auth/dal";
 
 export const metadata: Metadata = { title: "Cliente" };
 
@@ -45,7 +46,7 @@ const ESTILO_ENLACE =
 async function DetalleCliente({ params, searchParams }: Pick<Props, "params" | "searchParams">) {
   const { id } = await params;
   const { creado } = await searchParams;
-  const cliente = await obtenerCliente(id);
+  const cliente = await paraPagina(obtenerCliente(id));
   if (!cliente) notFound();
 
   return (

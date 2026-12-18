@@ -5,6 +5,7 @@ import { TablaResponsiva } from "@/components/ui/TablaResponsiva";
 import { listarClientes, type ClienteListado } from "@/lib/consultas/clientes";
 import { ETIQUETA_TIPO_EVENTO } from "@/lib/etiquetas";
 import { formatearDia } from "@/lib/fechas";
+import { paraPagina } from "@/lib/auth/dal";
 
 export const metadata: Metadata = { title: "Clientes" };
 
@@ -34,7 +35,7 @@ export default function PaginaClientes(props: Props) {
 async function ListaClientes({ searchParams }: Pick<Props, "searchParams">) {
   const { q } = await searchParams;
   const busqueda = typeof q === "string" ? q : "";
-  const clientes = await listarClientes(busqueda);
+  const clientes = await paraPagina(listarClientes(busqueda));
 
   return (
     <>

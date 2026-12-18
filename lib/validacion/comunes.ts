@@ -10,13 +10,12 @@ z.config(z.locales.es());
 
 const MENSAJE_OBLIGATORIO = "Este campo es obligatorio.";
 
-/** Texto obligatorio, sin espacios al inicio o al final. */
+/** Texto obligatorio, sin espacios al inicio o al final. Vacío → "Este campo es obligatorio.". */
 export function texto(min: number, max: number) {
-  return z
-    .string({ error: MENSAJE_OBLIGATORIO })
-    .trim()
-    .min(min, { error: min <= 1 ? MENSAJE_OBLIGATORIO : `Escribe al menos ${min} caracteres.` })
-    .max(max, { error: `Máximo ${max} caracteres.` });
+  const base = z.string({ error: MENSAJE_OBLIGATORIO }).trim().min(1, { error: MENSAJE_OBLIGATORIO });
+  return (min > 1 ? base.min(min, { error: `Escribe al menos ${min} caracteres.` }) : base).max(max, {
+    error: `Máximo ${max} caracteres.`,
+  });
 }
 
 /** Texto opcional: vacío o solo espacios se convierte en `null`. */

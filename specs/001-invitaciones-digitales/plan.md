@@ -188,34 +188,56 @@ app/
 └── i/[slug]/
     ├── page.tsx                               # vista previa HU-35 (solo dueño/admin; si no, 404)
     ├── evento.ics/route.ts                    # R11
+    ├── acceso/route.ts                        # 204/404: lo consulta proxy.ts para que la vista previa dé un 404 real
+    ├── not-found.tsx                          # "Esta invitación no existe o fue retirada" + pie
     └── [token]/page.tsx                       # HU-30–32, HU-34
 components/
 ├── ui/                                        # Boton, Campo (Campo/CampoArea/CampoSelect), Formulario (Zod en cliente),
-│                                              # ModalConfirmacion, TablaResponsiva, contexto-formulario
+│                                              # ModalConfirmacion, Dialogo, TablaResponsiva, contexto-formulario
 ├── BotonCerrarSesion.tsx                      # formulario de cierre de sesión (admin y panel)
 ├── publico/FormularioLogin.tsx                # HU-02
 ├── admin/FormulariosCliente.tsx               # HU-10 alta, edición, reseteo, activar/desactivar
 ├── subida/SubidaCloudinary.tsx                # subida firmada directa con progreso
 ├── admin/FormularioInvitacion.tsx             # HU-11
+├── admin/VentaInvitacion.tsx                 # HU-13 precio, pagos (advertencia de exceso) 
+├── admin/BotonActivacion.tsx  admin/FormularioPrecioBase.tsx
+├── admin/ArchivosInvitacion.tsx               # HU-11 portada, carrusel y música (subir/reemplazar/eliminar)
 ├── panel/ListaInvitados.tsx                   # HU-21, HU-23, HU-24
-├── publico/                                   # Hero, Trabajos, Resenas, Contacto, PiePagina
+├── panel/GaleriaCliente.tsx                  # HU-26 agregar/eliminar (máx. 30)
+├── panel/FormularioCambiarContrasena.tsx     # HU-28
+├── panel/FormularioResena.tsx                # HU-27 estrellas 1–5 y texto
+├── panel/ImportarInvitados.tsx               # HU-22 plantilla, vista previa y confirmación
+├── panel/ModeracionComentarios.tsx           # HU-25 aprobar/ocultar (públicos) o solo lectura (privados)
+├── panel/NavegacionPanel.tsx                 # pestañas del panel de una invitación
+├── publico/                                   # EncabezadoPublico, Hero, Trabajos, Resenas, Contacto, PiePagina
+├── admin/ModeracionResenas.tsx  admin/AdminTrabajos.tsx  admin/ListaMensajes.tsx  admin/HeroAjustes.tsx   # HU-15, HU-01
 └── invitacion/                                # Sobre, Musica, Portada, CuentaRegresiva, FechaEvento, Ceremonia,
                                                # Fiesta, Itinerario, Vestimenta, Galeria, Regalos, Confirmacion,
-                                               # ListaComentarios, RegistroVista, PieInvitacion
+                                               # ListaComentarios, RegistroVista, PieInvitacion,
+                                               # Invitacion (composición), Seccion, Secciones, CarruselPortada,
+                                               # MapaDiferido (mapa que carga al acercarse, R20)
 lib/
 ├── fechas.ts                                  # ÚNICO módulo de zona horaria (principio II)
 ├── dinero.ts  tokens.ts  resultado.ts  slug.ts  whatsapp.ts  calendario.ts
+├── invitados.ts                               # alta/edición en transacción con FOR UPDATE (RN-12), separada de la acción para probarla sin cookies
+├── confirmaciones.ts                          # upsert de respuesta + comentario en transacción (RN-05/06/14), separada para probarla sin encabezados
+├── vistas.ts                                  # registro de vista deduplicado (30 min por visitante) en transacción
+├── importacion.ts                             # vista previa e importación en transacción con FOR UPDATE (RN-12)
+├── link-personalizado.ts                      # ¿existe /i/{slug}/{token}? → proxy.ts responde 404 real
 ├── tipografias.ts  negocio.ts  cloudinary.ts  limite-envios.ts  db.ts
 ├── etiquetas.ts                               # textos es-MX de los enums (tipo de evento…)
 ├── cloudinary-url.ts                          # URLs f_auto,q_auto y loader de next/image (sin secretos)
 ├── generated/prisma/                          # cliente generado por `prisma generate` (ignorado por git)
 ├── entorno.ts                                 # variables de entorno validadas con Zod (falla al arrancar si falta una)
 ├── auth/       contrasenas.ts  sesion.ts  dal.ts  cookie-sesion.ts (constantes compartidas con proxy.ts)
-├── reglas/     activacion.ts  fechas-invitacion.ts  pases.ts  confirmacion.ts  comentario.ts  pagos.ts
+├── reglas/     activacion.ts  fechas-invitacion.ts  pases.ts  confirmacion.ts  comentario.ts  pagos.ts  reportes.ts
+│               seguimiento.ts (grupos del resumen, estado de confirmación y filtros de HU-24)
 │               archivos.ts (límites y formatos por uso, compartidos navegador/servidor)
-├── validacion/ comunes.ts  clientes.ts  invitacion.ts  invitados.ts  confirmacion.ts  ventas.ts  contacto.ts  resenas.ts
-├── consultas/  invitacion-publica.ts  resumen.ts  seguimiento.ts  reportes.ts  clientes.ts
-├── excel/      importar.ts  exportar.ts
+├── validacion/ comunes.ts  clientes.ts  invitacion.ts  invitados.ts  confirmacion.ts  ventas.ts  contacto.ts  resenas.ts  publico-admin.ts
+├── consultas/  invitacion-publica.ts  resumen.ts  seguimiento.ts  reportes.ts  clientes.ts  invitaciones.ts  ventas.ts  comentarios.ts  galeria.ts
+│               publico.ts ('use cache' + cacheTag)  publico-admin.ts  etiquetas-cache.ts
+│               invitados.ts (encabezado del panel; la lista con links/WhatsApp está en seguimiento.ts)
+├── excel/      importar.ts  exportar.ts  limites.ts (tamaño máximo y mensaje, compartidos con el navegador)
 └── acciones/   sesion.ts  clientes.ts  invitaciones.ts  invitados.ts  importacion.ts  confirmacion.ts
                 comentarios.ts  vistas.ts  archivos.ts  ventas.ts  ajustes.ts  contacto.ts
                 publico-admin.ts  resenas.ts
@@ -227,11 +249,15 @@ playwright.config.ts
 proxy.ts                                       # redirecciones optimistas /admin, /panel
 tests/
 ├── unit/        # fechas, fechas-invitacion, activacion, confirmacion, comentario, pases, pagos,
-│                # excel-importacion, dinero, tokens, contrasenas, validacion-comunes
-├── integracion/ # permisos (incluye "sin borrado de invitación/venta"), limite-pases, limite-envios;
+│                # excel-importacion, dinero, tokens, contrasenas, validacion-comunes, slug, calendario,
+│                # whatsapp, seguimiento, exportar, reportes, contacto, resenas, cambiar-contrasena
+├── integracion/ # permisos (incluye "sin borrado de invitación/venta"), limite-pases, limite-envios,
+│                # confirmacion, importacion, vistas;
 │                # preparar-base.ts aplica migraciones a DATABASE_URL_TEST antes de correr
 ├── fixtures/    # invitaciones-vencidas.ts (datos que la UI no permite crear)
-└── e2e/         # flujo-p1, seguridad, panel — proyectos 360/768/1280
+└── e2e/         # flujo-p1, seguridad, panel — proyectos 360/768/1280; servidor propio (puerto 3200,
+                 # .next-e2e) contra DATABASE_URL_TEST; ayudantes.ts (SQL con pg) y datos.ts (fixtures
+                 # con Prisma vía tsx, porque Playwright carga los .ts como CommonJS)
 ```
 
 **Structure Decision**: un solo proyecto Next.js en la raíz (ya existe `app/` del scaffold).

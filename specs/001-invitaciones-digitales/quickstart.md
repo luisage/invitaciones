@@ -49,6 +49,11 @@ npm run lint && npx tsc --noEmit
 
 Resultado esperado: todo en verde; `tsc` sin errores y sin `any` sin justificar.
 
+Los E2E compilan y levantan su propio servidor (puerto 3200, carpeta `.next-e2e`) conectado a
+`DATABASE_URL_TEST`, que vacían al empezar; nunca tocan la base de desarrollo. Necesitan el
+Chromium de Playwright (`npx playwright install chromium`) o, si ya tienes Google Chrome,
+`PLAYWRIGHT_CANAL=chrome npm run test:e2e`.
+
 ## Escenarios de validación manual
 
 Ejecutar en celular (≥360 px), tablet (≥768 px) y PC (≥1280 px). Ninguna pantalla debe tener
@@ -200,3 +205,37 @@ desbordes horizontales salvo tablas con scroll intencional.
 
 - Antes de publicar, confirmar que el pie de página y el video del hero ya tienen el contenido
   real del negocio (tarea final de tasks.md).
+
+---
+
+## Resultados de la validación (T127, 2026-12-18)
+
+Ambiente: build de producción local (`next start`), PostgreSQL 18 local, Cloudinary real, Google
+Chrome. Automatizado: `npm run test` (181 pruebas unitarias y de integración) y
+`PLAYWRIGHT_CANAL=chrome npm run test:e2e` (31 E2E en 360, 768 y 1280 px, contra la base de
+pruebas). Lo demás se verificó en Chrome con scripts durante la fase indicada.
+
+| Escenario | Resultado | Evidencia |
+|---|---|---|
+| §1 Flujo P1 (pasos 1–3, 5–12) | ✅ | `tests/e2e/flujo-p1.spec.ts` en los tres anchos, sin desbordes. Fechas relativas a hoy en lugar de 2027-03-14. |
+| §1 paso 4 (portada, música, ceremonia, itinerario, galería, vista previa) | ✅ | Fases 4, 6 y 12 en Chrome (subidas reales a Cloudinary; itinerario ordenado; sin hueco de vestimenta). |
+| §1 paso 8 (sobre, música con el primer toque, botón flotante) | ✅ | Fase 6 en Chrome (celular emulado). |
+| §2 Zona horaria | ✅ | Pruebas con `TZ=Europe/Madrid` (`tests/unit/fechas`, `reportes`, `confirmacion`, `calendario`); E2E con zona CDMX; pago a las 23:30 h en su día (Fase 15). |
+| §3 Reglas de confirmación y cierre | ✅ | `tests/unit/confirmacion.test.ts`, `tests/integracion/confirmacion.test.ts`, `tests/e2e/panel.spec.ts` (fecha límite vencida). |
+| §3b Límite de 300 | ✅ | `tests/unit/pases.test.ts`, `tests/integracion/limite-pases.test.ts` (altas simultáneas), Fase 5 en Chrome. |
+| §4 Importación de Excel | ✅ | `tests/e2e/panel.spec.ts`, `tests/integracion/importacion.test.ts`, `tests/unit/excel-importacion.test.ts`. |
+| §5 Vistas | ✅ | `tests/integracion/vistas.test.ts`; Fase 13 en Chrome (bot sin JS, recarga, sesión, vista previa). |
+| §6 Comentarios y reseñas | ✅ | `tests/e2e/panel.spec.ts`; Fases 11 y 17 en Chrome (privados, sección apagada, reseña publicada en `/`). |
+| §7 Activación | ✅ | `tests/e2e/panel.spec.ts` (evento de hace 11 días con la fixture, reactivación). |
+| §8 Seguridad y privacidad | ✅ | `tests/e2e/seguridad.spec.ts`; revisión en `revision-privacidad.md`. |
+| §9 Archivos | ⚠️ Parcial | JPG/PNG, tope de 30, rechazo de 12 MB y de formato, borrado en Cloudinary y reemplazos: ✅ (Fases 4, 12, 14). **Pendiente**: subir una foto HEIC real de 5 MB y un video de hero real. |
+| §10 Rendimiento | ✅ | Lighthouse móvil "Slow 4G" sobre `/i/[slug]/[token]` con portada real: **LCP 1.9–2.1 s** con limitación aplicada (`devtools`); el modelo simulado estima 3.5 s (ver nota). |
+| §11 Despliegue | ⏳ Pendiente | Repositorio listo (`despliegue-vercel.md`); requiere la cuenta de Vercel del negocio. |
+| §12 Contenido provisional | ⏳ Pendiente | T128: datos reales del negocio, revisión del aviso de privacidad y video del hero. |
+
+**Nota de rendimiento (§10)**: medianas de 3 corridas de Lighthouse 12 (perfil móvil: RTT 150 ms,
+1.6 Mb/s, CPU ×4), tras cargar los mapas de Google solo al acercarse a ellos y acortar la salida del
+sobre: con limitación aplicada, FCP/LCP ≈ 1.95 s, Speed Index 3.5 s (antes 3.9 s), 484 KB y 18
+peticiones (antes 957 KB y 54). El método "simulate" de Lighthouse estima el LCP en 3.5 s porque
+suma todo el JavaScript descargado antes del primer render; en Chrome el título de la portada se
+pinta con el primer render (~140 ms sin limitar la red), y el sobre no lo retrasa.

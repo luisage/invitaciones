@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, type ReactNode } from "react";
+import { useEffect, useId, useRef, type ReactNode } from "react";
 import { Boton } from "@/components/ui/Boton";
 
 // Confirmación con <dialog> nativo (sin window.confirm): accesible, con foco atrapado y Escape.
@@ -29,6 +29,8 @@ export function ModalConfirmacion({
   alCancelar,
 }: Props) {
   const dialogo = useRef<HTMLDialogElement>(null);
+  // Id único: puede haber varios modales en la misma página (p. ej. uno por fila).
+  const idTitulo = useId();
 
   useEffect(() => {
     const elemento = dialogo.current;
@@ -44,11 +46,11 @@ export function ModalConfirmacion({
         evento.preventDefault();
         alCancelar();
       }}
-      aria-labelledby="titulo-confirmacion"
+      aria-labelledby={idTitulo}
       className="m-auto w-[calc(100%-2rem)] max-w-md rounded-xl p-0 shadow-xl backdrop:bg-black/50"
     >
       <div className="flex flex-col gap-4 p-5">
-        <h2 id="titulo-confirmacion" className="text-lg font-semibold text-neutral-900">
+        <h2 id={idTitulo} className="text-lg font-semibold text-neutral-900">
           {titulo}
         </h2>
         {children && <div className="text-base text-neutral-700">{children}</div>}
