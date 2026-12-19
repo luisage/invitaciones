@@ -1,6 +1,7 @@
 import { Suspense } from "react";
 import Link from "next/link";
 import { BotonCerrarSesion } from "@/components/BotonCerrarSesion";
+import { MenuAdmin } from "@/components/admin/MenuAdmin";
 import { paraPagina, requireAdmin } from "@/lib/auth/dal";
 import { NOMBRE_NEGOCIO } from "@/lib/negocio";
 
@@ -45,16 +46,11 @@ export default function LayoutAdmin({ children }: LayoutProps<"/admin">) {
             <Navegacion className="flex items-center gap-1" />
             <BotonCerrarSesion />
           </div>
-          {/* Celular y tablet: menú desplegable */}
-          <details className="relative xl:hidden">
-            <summary className="flex min-h-11 cursor-pointer list-none items-center rounded-lg border border-neutral-300 px-3 text-base">
-              Menú
-            </summary>
-            <div className="absolute right-0 mt-2 flex w-56 flex-col rounded-xl border border-neutral-200 bg-white p-2 shadow-lg">
-              <Navegacion className="flex flex-col" />
-              <BotonCerrarSesion className="w-full text-left" />
-            </div>
-          </details>
+          {/* Celular y tablet: menú desplegable que se cierra al elegir una opción */}
+          <MenuAdmin>
+            <Navegacion className="flex flex-col" />
+            <BotonCerrarSesion className="w-full text-left" />
+          </MenuAdmin>
         </div>
       </header>
       <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-6">

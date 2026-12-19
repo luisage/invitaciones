@@ -84,7 +84,7 @@ desbordes horizontales salvo tablas con scroll intencional.
    registrar un pago, editarlo (si el nuevo monto excede el total, pide confirmación) y
    eliminarlo (pide confirmación) → el saldo se recalcula. No hay opción para eliminar la venta.
 6. Cerrar sesión, entrar como `ana` → `/panel/[id]`. Agregar "Familia Pérez" con 4 pases; el
-   resumen muestra "4 / 300".
+   resumen muestra "Pases asignados: 4".
 7. "Copiar link" → el invitado aparece como enviado, 1 envío.
 8. Abrir el link en una ventana privada en celular: sobre con "Ana & Luis", se abre a 1 s,
    "Familia Pérez, tienen 4 pases reservados". Tocar la pantalla → inicia la música; el botón
@@ -95,7 +95,8 @@ desbordes horizontales salvo tablas con scroll intencional.
 10. En el panel: 1 vista, estado "No asiste", un solo comentario visible; el resumen cuadra.
 11. Agregar "Familia López" (5 pases) y "Familia Ruiz" (2 pases); López confirma "Asiste" con 3 y
     Ruiz no responde; Pérez sigue en "No asiste" (4 pases). Resumen: Confirmados 1 invitado /
-    3 pases; Rechazados 1 invitado / 4 pases; Pendientes 1 invitado / 2 pases; "11 / 300" (HU-20).
+    3 pases; Rechazados 1 invitado / 4 pases; Pendientes 1 invitado / 2 pases; "Pases asignados:
+    11" (HU-20).
 12. Exportar el seguimiento → el Excel trae las columnas de contracts/excel.md (incluye teléfono,
     notas, link y estado del comentario) y respeta el filtro activo (HU-24).
 
@@ -212,7 +213,7 @@ desbordes horizontales salvo tablas con scroll intencional.
 
 Ambiente: build de producción local (`next start`), PostgreSQL 18 local, Cloudinary real, Google
 Chrome. Automatizado: `npm run test` (181 pruebas unitarias y de integración) y
-`PLAYWRIGHT_CANAL=chrome npm run test:e2e` (31 E2E en 360, 768 y 1280 px, contra la base de
+`PLAYWRIGHT_CANAL=chrome npm run test:e2e` (33 E2E en 360, 768 y 1280 px, contra la base de
 pruebas). Lo demás se verificó en Chrome con scripts durante la fase indicada.
 
 | Escenario | Resultado | Evidencia |

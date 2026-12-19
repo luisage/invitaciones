@@ -67,9 +67,12 @@ test.describe("seguridad y privacidad", () => {
     await ctxBeto.close();
 
     await iniciarSesion(page, `ana.${s}`, CONTRASENA_CLIENTE);
-    const propia = await page.goto(ruta);
-    expect(propia?.status()).toBe(200);
-    expect(propia?.headers()["x-robots-tag"]).toContain("noindex");
+    // Estado y cabeceras con una petición directa: `page.goto` a veces devuelve `null` justo
+    // después del inicio de sesión y la prueba fallaba de forma intermitente.
+    const propia = await page.request.get(ruta);
+    expect(propia.status()).toBe(200);
+    expect(propia.headers()["x-robots-tag"]).toContain("noindex");
+    await page.goto(ruta);
     await expect(page.getByText("Familia Ejemplo")).toBeVisible();
     await expect(page.locator("footer").getByRole("link", { name: "Aviso de privacidad" })).toHaveAttribute("href", "/aviso-de-privacidad");
     await esperarSinDesborde(page);

@@ -132,7 +132,7 @@ Un solo proyecto Next.js en la raíz (ver plan.md → *Project Structure*): `app
 - [X] T040 [US1] Implementar `iniciarSesion` (error único, cliente inactivo con mensaje, redirige por rol) y `cerrarSesion` en `lib/acciones/sesion.ts` (`data-model.md` → `Usuario.activo`, `Usuario.rol`)
 - [X] T041 [US1] Crear la página de inicio de sesión con `Formulario` y el esquema de `lib/validacion/clientes.ts` (validación en cliente y servidor) en `app/(publico)/login/page.tsx`
 - [X] T042 [US1] Implementar `crearCliente` (usuario repetido → "Ese usuario ya existe"; contraseña corta → "La contraseña debe tener al menos 8 caracteres", RN-16), `editarCliente`, `resetearContrasena` (misma regla RN-16) y `cambiarEstadoCliente` (invalidan sesiones) en `lib/acciones/clientes.ts`
-- [X] T043 [US1] Crear el layout del administrador con `requireAdmin`, navegación responsiva y cierre de sesión en `app/admin/layout.tsx`
+- [X] T043 [US1] Crear el layout del administrador con `requireAdmin`, navegación responsiva (en celular y tablet, menú desplegable que se oculta al elegir una opción, `components/admin/MenuAdmin.tsx`) y cierre de sesión en `app/admin/layout.tsx`
 - [X] T044 [P] [US1] Crear la lista de clientes con buscador (nombre, teléfono, correo, usuario) y sus invitaciones en `app/admin/clientes/page.tsx`
 - [X] T045 [P] [US1] Crear alta de cliente en `app/admin/clientes/nuevo/page.tsx` y edición/reseteo/activación en `app/admin/clientes/[id]/page.tsx`, con `Formulario` y los esquemas de `lib/validacion/clientes.ts` (validación en cliente y servidor)
 - [X] T046 [US1] Crear el layout del panel con `requireSesion` (acepta **CLIENTE o ADMIN**; la pertenencia a cada invitación se verifica después en `requireAccesoInvitacion`) en `app/panel/layout.tsx`, y el selector de invitación en `app/panel/page.tsx` (CLIENTE: una → redirige a su resumen, varias → elegir; ADMIN: redirige a `/admin/clientes` para elegir cliente, HU-16)
@@ -177,7 +177,7 @@ Un solo proyecto Next.js en la raíz (ver plan.md → *Project Structure*): `app
 - [X] T063 [US3] Implementar `guardarInvitado` (transacción con `SELECT … FOR UPDATE` sobre la invitación, `LIMITE_PASES` con `disponibles`, pases ≥ confirmados, genera `Invitado.token`), `eliminarInvitado` y `marcarEnviado` en `lib/acciones/invitados.ts` — campos: `data-model.md` → `Invitado.token`, `Invitado.enviado`, `Invitado.ultimoEnvioEn`, `Invitado.numeroEnvios`, `Confirmacion.pasesConfirmados`
 - [X] T064 [P] [US3] Implementar el armado de links de WhatsApp con y sin teléfono y el mensaje prellenado (research R13) en `lib/whatsapp.ts`
 - [X] T065 [US3] Crear el layout de invitación del panel con `requireAccesoInvitacion`, navegación y aviso de solo lectura si está inactiva en `app/panel/[invitacionId]/layout.tsx`
-- [X] T066 [US3] Crear la página de invitados con formulario (muestra pases disponibles de 300; `Formulario` con el esquema de `lib/validacion/invitados.ts`, validación en cliente y servidor), eliminación con `ModalConfirmacion`, botones "Enviar por WhatsApp" y "Copiar link" en `app/panel/[invitacionId]/invitados/page.tsx` y `components/panel/ListaInvitados.tsx`
+- [X] T066 [US3] Crear la página de invitados con formulario (leyenda "Pases asignados: N", sin el límite; `Formulario` con el esquema de `lib/validacion/invitados.ts`, validación en cliente y servidor), eliminación con `ModalConfirmacion`, botones "Enviar por WhatsApp" y "Copiar link" en `app/panel/[invitacionId]/invitados/page.tsx` y `components/panel/ListaInvitados.tsx`
 - [X] T067 [US3] Escribir la prueba de integración de dos altas simultáneas que no superan 300 en `tests/integracion/limite-pases.test.ts`
 
 **Checkpoint**: El cliente puede cargar y enviar invitaciones.
@@ -239,12 +239,12 @@ Un solo proyecto Next.js en la raíz (ver plan.md → *Project Structure*): `app
 
 ## Phase 9: User Story 7 — Resumen y seguimiento (P2, HU-20, HU-24)
 
-**Goal**: Tablero del cliente con "pases asignados / 300" y lista de seguimiento con filtros y exportación a Excel.
+**Goal**: Tablero del cliente con "Pases asignados: N" y lista de seguimiento con filtros y exportación a Excel.
 
 **Independent Test**: quickstart.md §1 pasos 10–12 (grupos del resumen y columnas de exportación).
 
-- [X] T088 [P] [US7] Crear la consulta del resumen (días restantes al evento y a la fecha límite, invitados, pases asignados/300, grupos **Confirmados / Rechazados / Pendientes** con número de invitados y de pases según la tabla "Grupos del resumen" de `data-model.md` → `Confirmacion.asiste`, `Confirmacion.pasesConfirmados`, `Invitado.pases`, enviados vs. no enviados, vistos sin confirmar con número de vistas, itinerario ordenado) en `lib/consultas/resumen.ts`
-- [X] T089 [US7] Crear el tablero (tarjeta por grupo con invitados y pases, "N / 300", botón de vista previa) en `app/panel/[invitacionId]/page.tsx`
+- [X] T088 [P] [US7] Crear la consulta del resumen (días restantes al evento y a la fecha límite, invitados, pases asignados, grupos **Confirmados / Rechazados / Pendientes** con número de invitados y de pases según la tabla "Grupos del resumen" de `data-model.md` → `Confirmacion.asiste`, `Confirmacion.pasesConfirmados`, `Invitado.pases`, enviados vs. no enviados, vistos sin confirmar con número de vistas, itinerario ordenado) en `lib/consultas/resumen.ts`
+- [X] T089 [US7] Crear el tablero (tarjeta por grupo con invitados y pases, "Pases asignados: N" sin el límite, botón de vista previa) en `app/panel/[invitacionId]/page.tsx`
 - [X] T090 [P] [US7] Crear la consulta de seguimiento con filtros (pendientes, confirmados, rechazados, no enviados, vistos sin confirmar) en `lib/consultas/seguimiento.ts`
 - [X] T091 [US7] Agregar columnas de seguimiento (envío, vistas, última vista, confirmación, comentario) y filtros a `components/panel/ListaInvitados.tsx`
 - [X] T092 [P] [US7] Implementar la exportación de seguimiento con **todas** las columnas de contracts/excel.md (incluye teléfono, notas, link y estado del comentario, aunque no se vean en la lista), respetando el filtro activo y con fechas en CDMX, en `lib/excel/exportar.ts`

@@ -159,11 +159,7 @@ export function ListaInvitados({
   return (
     <section className="flex flex-col gap-6">
       <p className="rounded-xl border border-neutral-200 bg-white p-4 text-neutral-800">
-        Pases asignados:{" "}
-        <strong className="text-neutral-900">
-          {pasesAsignados} / {MAX_PASES_INVITACION}
-        </strong>{" "}
-        · Quedan <strong className="text-neutral-900">{pasesDisponibles}</strong> disponibles
+        Pases asignados: <strong className="text-neutral-900">{pasesAsignados}</strong>
       </p>
 
       {!soloLectura && (

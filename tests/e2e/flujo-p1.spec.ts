@@ -114,7 +114,9 @@ test("flujo P1: de la alta del cliente a la confirmación y el resumen", async (
   await ana.getByLabel("Pases").fill("4");
   await ana.getByRole("button", { name: "Agregar invitado" }).click();
   await expect(ana.getByText("Invitado agregado.", { exact: false })).toBeVisible();
-  await expect(ana.getByText("4 / 300")).toBeVisible();
+  // La leyenda muestra solo el número; el límite de 300 ya no se muestra (HU-20).
+  await expect(ana.getByText("Pases asignados: 4", { exact: true })).toBeVisible();
+  await expect(ana.locator("main").last()).not.toContainText("/ 300");
   await ana.getByRole("button", { name: "Copiar link" }).click();
   await expect(ana.getByText("Link de Familia Pérez copiado.")).toBeVisible();
   const envios = async () => (await consulta<{ n: number }>(`select "numeroEnvios" n from "Invitado" where "invitacionId"=$1 and nombre=$2`, [invitacionId, "Familia Pérez"]))[0]?.n;
@@ -154,7 +156,8 @@ test("flujo P1: de la alta del cliente a la confirmación y el resumen", async (
   await confirmar(lopez.token, true, "3", "");
   await ana.goto(`/panel/${invitacionId}`);
   const tablero = ana.locator("main").last();
-  await expect(tablero).toContainText("11 / 300");
+  await expect(tablero).toContainText(/Pases asignados\s*11/);
+  await expect(tablero).not.toContainText("/ 300");
   await expect(tablero).toContainText(/Confirmados\s*1 invitado\s*3 pases confirmados/);
   await expect(tablero).toContainText(/Rechazados\s*1 invitado\s*4 pases asignados/);
   await expect(tablero).toContainText(/Pendientes\s*1 invitado\s*2 pases asignados/);

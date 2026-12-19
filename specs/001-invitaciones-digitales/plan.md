@@ -196,6 +196,7 @@ components/
 │                                              # ModalConfirmacion, Dialogo, TablaResponsiva, contexto-formulario
 ├── BotonCerrarSesion.tsx                      # formulario de cierre de sesión (admin y panel)
 ├── publico/FormularioLogin.tsx                # HU-02
+├── admin/MenuAdmin.tsx                        # menú del admin en celular/tablet; se oculta al elegir una opción
 ├── admin/FormulariosCliente.tsx               # HU-10 alta, edición, reseteo, activar/desactivar
 ├── subida/SubidaCloudinary.tsx                # subida firmada directa con progreso
 ├── admin/FormularioInvitacion.tsx             # HU-11
@@ -255,7 +256,7 @@ tests/
 │                # confirmacion, importacion, vistas;
 │                # preparar-base.ts aplica migraciones a DATABASE_URL_TEST antes de correr
 ├── fixtures/    # invitaciones-vencidas.ts (datos que la UI no permite crear)
-└── e2e/         # flujo-p1, seguridad, panel — proyectos 360/768/1280; servidor propio (puerto 3200,
+└── e2e/         # flujo-p1, seguridad, panel, menu-admin — proyectos 360/768/1280; servidor propio (puerto 3200,
                  # .next-e2e) contra DATABASE_URL_TEST; ayudantes.ts (SQL con pg) y datos.ts (fixtures
                  # con Prisma vía tsx, porque Playwright carga los .ts como CommonJS)
 ```

@@ -3,10 +3,9 @@ import { db } from "@/lib/db";
 import { requireAccesoInvitacion } from "@/lib/auth/dal";
 import { diasRestantes, formatearDia, formatearFechaLarga } from "@/lib/fechas";
 import { ordenarItinerario } from "@/lib/reglas/fechas-invitacion";
-import { MAX_PASES_INVITACION } from "@/lib/reglas/pases";
 import { calcularGrupos, estadoConfirmacion } from "@/lib/reglas/seguimiento";
 
-// Tablero del cliente (HU-20): días restantes, "pases asignados / 300", grupos Confirmados /
+// Tablero del cliente (HU-20): días restantes, "Pases asignados: N", grupos Confirmados /
 // Rechazados / Pendientes (data-model.md → "Grupos del resumen"), enviados vs. no enviados, vistos
 // sin confirmar con su número de vistas e itinerario. Verifica el acceso en la DAL (RN-08).
 
@@ -41,7 +40,6 @@ export async function obtenerResumen(invitacionId: string, ahora: Date = new Dat
     fechaLimite: formatearDia(invitacion.fechaLimiteConfirmacion),
     totalInvitados: invitados.length,
     pasesAsignados: invitados.reduce((suma, invitado) => suma + invitado.pases, 0),
-    maxPases: MAX_PASES_INVITACION,
     grupos: calcularGrupos(invitados),
     enviados,
     noEnviados: invitados.length - enviados,

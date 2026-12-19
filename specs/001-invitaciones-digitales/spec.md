@@ -400,7 +400,8 @@ Si el cliente tiene varias invitaciones, primero elige cuál administrar.
 Tablero con:
 
 - Días restantes para el evento y para la fecha límite de confirmación.
-- Total de invitados y pases asignados, mostrados como **"pases asignados / 300"** (RN-12).
+- Total de invitados y pases asignados, mostrados como **"Pases asignados: N"** (solo el número,
+  sin el límite; RN-12 se sigue validando al agregar, editar e importar invitados).
 - Tres grupos, cada uno con su **número de invitados** y su **número de pases**:
 
   | Grupo | Invitados | Pases |
@@ -424,7 +425,8 @@ Tablero con:
    cuál administrar.
 2. **Given** invitados enviados, vistos y confirmados, **Then** el tablero muestra los totales
    correctos y la lista de vistos sin confirmar con su número de vistas.
-3. **Given** invitados que suman 120 pases, **Then** el tablero muestra "120 / 300".
+3. **Given** invitados que suman 120 pases, **Then** el tablero muestra "Pases asignados: 120"
+   (sin el límite de 300).
 4. **Given** Familia Pérez (4 pases, asiste con 3), Familia López (5 pases, no asiste) y Familia
    Ruiz (2 pases, sin respuesta), **Then** el tablero muestra: Confirmados 1 invitado / 3 pases;
    Rechazados 1 invitado / 5 pases; Pendientes 1 invitado / 2 pases.
@@ -858,8 +860,8 @@ regla vive solo en la tabla "Reglas de negocio".
 - **FR-030**: El cliente con varias invitaciones MUST elegir primero cuál administrar y solo MUST
   ver sus propias invitaciones (RN-08).
 - **FR-031**: El sistema MUST mostrar el tablero de resumen descrito en HU-20, incluyendo
-  "pases asignados / 300" (RN-12) y los grupos Confirmados, Rechazados y Pendientes con número de
-  invitados y de pases según la tabla de HU-20.
+  "Pases asignados: N" (solo el número, sin el límite de RN-12) y los grupos Confirmados,
+  Rechazados y Pendientes con número de invitados y de pases según la tabla de HU-20.
 - **FR-032**: El cliente MUST poder agregar, editar y eliminar invitados (nombre, pases ≥ 1,
   teléfono opcional de 10 dígitos, notas internas); cada invitado nuevo MUST recibir un link
   personalizado según RN-10 (HU-21).

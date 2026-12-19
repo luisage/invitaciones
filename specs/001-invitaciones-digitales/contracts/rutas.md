@@ -22,8 +22,8 @@ a verificar en el DAL** (principio V).
 | `/admin/mensajes` | A | HU-15 | Mensajes de contacto, marcar atendido. |
 | `/admin/ajustes` | A | HU-13, HU-01 | Precio base; imagen y video del hero (reemplazar uno borra el anterior en Cloudinary). |
 | `/panel` | C, A | HU-20 | Layout: acepta sesión de CLIENTE **o** ADMIN; la pertenencia a cada invitación se verifica en `requireAccesoInvitacion`. CLIENTE con varias invitaciones: selector; con una: redirige a su resumen. ADMIN: se le envía a `/admin/clientes` para elegir (HU-16). |
-| `/panel/[invitacionId]` | C, A | HU-20 | Resumen: "pases asignados / 300" y grupos Confirmados / Rechazados / Pendientes con invitados y pases (definiciones en HU-20). |
-| `/panel/[invitacionId]/invitados` | C, A | HU-21, HU-23, HU-24 | Lista, alta/edición (con pases disponibles de 300), envío, filtros, exportar. |
+| `/panel/[invitacionId]` | C, A | HU-20 | Resumen: "Pases asignados: N" (sin el límite) y grupos Confirmados / Rechazados / Pendientes con invitados y pases (definiciones en HU-20). |
+| `/panel/[invitacionId]/invitados` | C, A | HU-21, HU-23, HU-24 | Lista, alta/edición (leyenda "Pases asignados: N"; el límite de 300 se valida al guardar), envío, filtros, exportar. |
 | `/panel/[invitacionId]/importar` | C, A | HU-22 | Plantilla, subida, vista previa (muestra pases actuales, a importar y, si aplica, cuántos sobran), confirmar. |
 | `/panel/[invitacionId]/comentarios` | C, A | HU-25 | Comentarios de las confirmaciones (uno por invitado): moderación si son públicos (aunque la sección Comentarios esté apagada), solo lectura si son privados. |
 | `/panel/[invitacionId]/galeria` | C, A | HU-26 | Agregar/eliminar imágenes. |

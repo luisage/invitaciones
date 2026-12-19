@@ -50,9 +50,7 @@ async function Tablero({ params }: Pick<Props, "params">) {
 
       <div className="grid gap-3 sm:grid-cols-3">
         <Tarjeta titulo="Pases asignados">
-          <p className="text-2xl font-semibold text-neutral-900">
-            {resumen.pasesAsignados} / {resumen.maxPases}
-          </p>
+          <p className="text-2xl font-semibold text-neutral-900">{resumen.pasesAsignados}</p>
         </Tarjeta>
         <Tarjeta titulo="Invitados">
           <p className="text-2xl font-semibold text-neutral-900">{resumen.totalInvitados}</p>
