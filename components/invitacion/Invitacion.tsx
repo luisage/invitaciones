@@ -31,7 +31,7 @@ export function Invitacion({ invitacion, saludo, confirmacion, comentarios }: Pr
   } as CSSProperties;
 
   return (
-    <div style={estilo} className={`flex min-h-full flex-1 flex-col bg-white text-neutral-900 ${titulos.className}`}>
+    <div style={estilo} className={`flex min-h-full flex-1 flex-col bg-[#FAF5EC] text-neutral-900 ${titulos.className}`}>
       <Sobre festejados={invitacion.festejados} />
       {invitacion.musica && <Musica url={invitacion.musica.urlSegura} />}
 

@@ -242,7 +242,7 @@ function CamposConfirmacion({
           onChange={(evento) => setComentario(evento.target.value)}
           aria-invalid={errorComentario ? true : undefined}
           aria-describedby="ayuda-comentario"
-          className="rounded-xl border border-neutral-300 p-3 text-base"
+          className="rounded-xl border border-neutral-300 bg-white p-3 text-base"
         />
         <div id="ayuda-comentario" className="flex flex-wrap items-center justify-between gap-2 text-sm text-neutral-600">
           <span>Firmado como {nombre}</span>
@@ -280,7 +280,7 @@ function ConfirmacionVistaPrevia() {
         </div>
         <label className="flex flex-col gap-1 text-left text-base">
           Comentario para los festejados (opcional)
-          <textarea rows={3} className="rounded-xl border border-neutral-300 p-3 text-base" />
+          <textarea rows={3} className="rounded-xl border border-neutral-300 bg-white p-3 text-base" />
         </label>
         <span className={`${ESTILO_BOTON} self-center`}>Enviar respuesta</span>
       </fieldset>

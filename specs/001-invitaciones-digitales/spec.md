@@ -644,7 +644,8 @@ y verificar que vuelve a pendiente.
 
 Se muestran solo las secciones activadas, en este orden:
 
-1. Portada (imagen, video o carrusel) con nombres y frase.
+1. Portada (imagen, video o carrusel) con nombres y frase, y un indicador animado en la parte
+   inferior que invita a desplazarse hacia abajo.
 2. Cuenta regresiva (días, horas, minutos, segundos). Al llegar a cero muestra "¡Hoy es el gran
    día!" y después del evento "¡Gracias por acompañarnos!".
 3. Fecha y hora del evento + botón **"Agregar a mi calendario"** con dos opciones: Google
@@ -680,6 +681,8 @@ algunas y verificar que desaparecen sin espacios vacíos.
    `fechaEvento` en hora de Ciudad de México tanto en Google Calendar como en el archivo `.ics`.
 5. **Given** la cuenta regresiva, **Then** se calcula contra `fechaEvento` (no contra la fecha u
    hora de la ceremonia ni del itinerario).
+6. **Given** la portada visible, **Then** se muestra el indicador de desplazamiento; con
+   `prefers-reduced-motion` aparece sin animación.
 6. **Given** una misa el día anterior a `fechaEvento` y un "Fin de la fiesta" a las 02:00 del día
    siguiente, **Then** la invitación muestra cada uno con su propia fecha y hora.
 

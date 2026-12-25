@@ -66,11 +66,19 @@ export function Portada(props: Props) {
       <Fondo {...props} />
       {hayFondo && <div className="absolute inset-0 bg-black/35" aria-hidden />}
       <div
-        className={`relative z-10 flex max-w-2xl flex-col items-center gap-4 px-6 text-center ${hayFondo ? "text-white" : "text-[var(--color-principal)]"}`}
+        className={`relative z-10 flex max-w-2xl flex-col items-center gap-4 px-6 py-32 text-center ${hayFondo ? "text-white" : "text-[var(--color-principal)]"}`}
       >
         <h1 className="titulo-invitacion text-5xl leading-tight break-words md:text-7xl">{props.festejados}</h1>
         {props.frase && <p className="text-lg md:text-xl">{props.frase}</p>}
         {props.saludo && <div className="mt-4 text-lg md:text-xl">{props.saludo}</div>}
+      </div>
+      {/* Indicador de desplazamiento (HU-31): decorativo, animado solo con CSS (globals.css). */}
+      <div
+        className={`pointer-events-none absolute inset-x-0 bottom-0 z-10 flex flex-col items-center gap-3 pb-[env(safe-area-inset-bottom)] ${hayFondo ? "text-white" : "text-[var(--color-principal)]"}`}
+        aria-hidden
+      >
+        <span className="pl-[0.25em] text-xs tracking-[0.25em] uppercase">Descubre</span>
+        <span className="indicador-linea" />
       </div>
     </header>
   );
